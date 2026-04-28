@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, computed, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { UiAutocompleteComponent } from '@/app/common-component/ui-autocomplete/ui-autocomplete.component';
 
 type KnowledgeMaterial = {
   id: string;
@@ -25,7 +26,7 @@ type KnowledgeMaterial = {
 @Component({
   selector: 'app-knowledge-management-page',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, UiAutocompleteComponent, MatButtonModule],
   templateUrl: './knowledge-management-page.component.html',
   styleUrl: './knowledge-management-page.component.scss'
 })
@@ -175,6 +176,10 @@ export class KnowledgeManagementPageComponent {
         m.contentType.toLowerCase().includes(q)
     );
   });
+
+  onSearchChange(value: string): void {
+    this.searchTerm.set(value);
+  }
 
   mediaLabel(material: KnowledgeMaterial): string {
     if (material.documentType.includes('PDF')) return 'PDF Document';

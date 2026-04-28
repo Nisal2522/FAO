@@ -1,10 +1,14 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { MatSortModule, Sort } from '@angular/material/sort';
+import { MatTableModule } from '@angular/material/table';
 import { Router } from '@angular/router';
+import { UiAutocompleteComponent } from '@/app/common-component/ui-autocomplete/ui-autocomplete.component';
 import { farmerMemberPortraitUrl } from '@/app/core/helpers/committee-portraits';
 
-const PAGE_SIZE = 100;
+const DEFAULT_PAGE_SIZE = 25;
 const TOTAL_MEMBERS = 447;
 const MALE_COUNT = 258;
 const FEMALE_COUNT = 186;
@@ -83,9 +87,10 @@ const SEED_MEMBERS: MemberRow[] = [
 @Component({
   selector: 'app-members-page',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, UiAutocompleteComponent, MatButtonModule, MatPaginatorModule, MatSortModule, MatTableModule],
   templateUrl: './members-page.component.html',
   styleUrl: './members-page.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MembersPageComponent {
   private readonly router = inject(Router);
@@ -97,7 +102,11 @@ export class MembersPageComponent {
   readonly avgLandArea = 4.8;
 
   readonly searchTerm = signal('');
-  readonly currentPage = signal(1);
+  readonly currentPage = signal(0);
+  readonly pageSize = signal(DEFAULT_PAGE_SIZE);
+  readonly readonlyPageSizeOptions = [10, 25, 50, 100];
+  readonly displayedColumns: string[] = ['id', 'fullName', 'nationalId', 'gender', 'village', 'landArea', 'crops', 'status', 'actions'];
+  readonly sortState = signal<Sort>({ active: '', direction: '' });
 
   readonly allMembers: MemberRow[] = (() => {
     const list: MemberRow[] = [];
@@ -130,28 +139,82 @@ export class MembersPageComponent {
         m.crops.some((c) => c.toLowerCase().includes(q))
     );
   });
-
-  readonly totalPages = computed(() => Math.max(1, Math.ceil(this.filteredMembers().length / PAGE_SIZE)));
-  readonly page = computed(() => Math.min(this.currentPage(), this.totalPages()));
-  readonly pageSlice = computed(() => {
-    const start = (this.page() - 1) * PAGE_SIZE;
-    return this.filteredMembers().slice(start, start + PAGE_SIZE);
+  readonly searchSuggestions = computed(() => {
+    const uniqueValues = new Set<string>();
+    for (const member of this.allMembers) {
+      uniqueValues.add(member.fullName);
+      uniqueValues.add(member.nationalId);
+      uniqueValues.add(member.gender);
+      for (const crop of member.crops) {
+        uniqueValues.add(crop);
+      }
+    }
+    return Array.from(uniqueValues);
   });
 
-  readonly startIndex = computed(() => (this.filteredMembers().length === 0 ? 0 : (this.page() - 1) * PAGE_SIZE + 1));
-  readonly endIndex = computed(() => Math.min(this.page() * PAGE_SIZE, this.filteredMembers().length));
+  readonly sortedMembers = computed(() => {
+    const sort = this.sortState();
+    const source = this.filteredMembers();
+    if (!sort.active || !sort.direction) {
+      return source;
+    }
+
+    const direction = sort.direction === 'asc' ? 1 : -1;
+    return [...source].sort((a, b) => {
+      switch (sort.active) {
+        case 'id':
+          return a.id.localeCompare(b.id) * direction;
+        case 'fullName':
+          return a.fullName.localeCompare(b.fullName) * direction;
+        case 'nationalId':
+          return a.nationalId.localeCompare(b.nationalId) * direction;
+        case 'gender':
+          return a.gender.localeCompare(b.gender) * direction;
+        case 'village':
+          return a.village.localeCompare(b.village) * direction;
+        case 'landArea':
+          return (a.landArea - b.landArea) * direction;
+        case 'status':
+          return a.status.localeCompare(b.status) * direction;
+        default:
+          return 0;
+      }
+    });
+  });
+
+  readonly totalPages = computed(() => Math.max(1, Math.ceil(this.sortedMembers().length / this.pageSize())));
+  readonly page = computed(() => Math.min(this.currentPage(), this.totalPages() - 1));
+  readonly pageSlice = computed(() => {
+    const start = this.page() * this.pageSize();
+    return this.sortedMembers().slice(start, start + this.pageSize());
+  });
+
+  readonly startIndex = computed(() => (this.sortedMembers().length === 0 ? 0 : this.page() * this.pageSize() + 1));
+  readonly endIndex = computed(() => Math.min((this.page() + 1) * this.pageSize(), this.sortedMembers().length));
 
   onSearchChange(value: string): void {
     this.searchTerm.set(value);
-    this.currentPage.set(1);
+    this.currentPage.set(0);
   }
 
+  onSortChange(sort: Sort): void {
+    this.sortState.set(sort);
+    this.currentPage.set(0);
+  }
+
+  onPageChange(event: PageEvent): void {
+    this.currentPage.set(event.pageIndex);
+    this.pageSize.set(event.pageSize);
+  }
+
+  // Backward-compatible handlers kept for template cache/stale builds.
   previousPage(): void {
-    this.currentPage.update((p) => Math.max(1, p - 1));
+    this.currentPage.update((p) => Math.max(0, p - 1));
   }
 
   nextPage(): void {
-    this.currentPage.update((p) => Math.min(this.totalPages(), p + 1));
+    const lastPage = Math.max(0, this.totalPages() - 1);
+    this.currentPage.update((p) => Math.min(lastPage, p + 1));
   }
 
   addMember(): void {

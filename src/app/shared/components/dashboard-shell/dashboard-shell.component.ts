@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, ElementRef, HostListener, ViewChild, computed, effect, inject, signal } from '@angular/core';
+import { NgOptimizedImage } from '@angular/common';
+import { ChangeDetectionStrategy, Component, ElementRef, ViewChild, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
@@ -29,10 +30,14 @@ type CooperativeNavEntry =
 @Component({
   selector: 'app-dashboard-shell',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive, ChatbotWidgetComponent],
+  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive, ChatbotWidgetComponent, NgOptimizedImage],
   templateUrl: './dashboard-shell.component.html',
   styleUrl: './dashboard-shell.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '(document:pointerdown)': 'onDocumentPointerDown($event)',
+    '(document:keydown.escape)': 'onEscape()'
+  }
 })
 export class DashboardShellComponent {
   private readonly router = inject(Router);
@@ -61,31 +66,31 @@ export class DashboardShellComponent {
   ];
 
   readonly cooperativeNav: CooperativeNavEntry[] = [
-    { kind: 'link', name: 'AC Dashboard', path: COOPERATIVE_PATHS.home, icon: 'bi-grid-1x2-fill', end: true },
-    { kind: 'link', name: 'AC Profile', path: COOPERATIVE_PATHS.acProfile, icon: 'bi-buildings-fill' },
-    { kind: 'link', name: 'Committee Structure', path: COOPERATIVE_PATHS.committeeStructure, icon: 'bi-person-badge' },
-    { kind: 'link', name: 'Members', path: COOPERATIVE_PATHS.farmerMembers, icon: 'bi-people-fill' },
-    { kind: 'link', name: 'Assets', path: COOPERATIVE_PATHS.assets, icon: 'bi-box-seam-fill' },
-    { kind: 'link', name: 'Business Plans', path: COOPERATIVE_PATHS.businessPlans, icon: 'bi-file-text-fill' },
+    { kind: 'link', name: 'AC Dashboard', path: COOPERATIVE_PATHS.home, icon: 'dashboard', end: true },
+    { kind: 'link', name: 'AC Profile', path: COOPERATIVE_PATHS.acProfile, icon: 'apartment' },
+    { kind: 'link', name: 'Committee Structure', path: COOPERATIVE_PATHS.committeeStructure, icon: 'badge' },
+    { kind: 'link', name: 'Members', path: COOPERATIVE_PATHS.farmerMembers, icon: 'groups' },
+    { kind: 'link', name: 'Assets', path: COOPERATIVE_PATHS.assets, icon: 'inventory_2' },
+    { kind: 'link', name: 'Business Plans', path: COOPERATIVE_PATHS.businessPlans, icon: 'description' },
     {
       kind: 'calendar',
       name: 'Calendar',
-      icon: 'bi-calendar3',
+      icon: 'calendar_month',
       children: [
         { name: 'Planting and Harvesting', path: COOPERATIVE_PATHS.calendarHarvestingPlanning },
         { name: 'Training', path: COOPERATIVE_PATHS.calendarTraining }
       ]
     },
-    { kind: 'link', name: 'Knowledge Hub', path: COOPERATIVE_PATHS.knowledge, icon: 'bi-book-fill' }
+    { kind: 'link', name: 'Knowledge Hub', path: COOPERATIVE_PATHS.knowledge, icon: 'menu_book' }
   ];
 
   readonly adminNavigation: NavItem[] = [
-    { name: 'National Dashboard', path: ADMIN_PATHS.home, icon: 'bi-grid-1x2-fill', end: true },
-    { name: 'Commune Verification', path: ADMIN_PATHS.communeVerification, icon: 'bi-person-check-fill' },
-    { name: 'Business Plan', path: ADMIN_PATHS.businessPlans, icon: 'bi-file-text-fill' },
-    { name: 'Progress Reporting', path: ADMIN_PATHS.progressReporting, icon: 'bi-activity' },
-    { name: 'Knowledge Hub', path: ADMIN_PATHS.knowledge, icon: 'bi-book-fill' },
-    { name: 'GESI / Reporting', path: ADMIN_PATHS.reporting, icon: 'bi-bar-chart-fill' }
+    { name: 'National Dashboard', path: ADMIN_PATHS.home, icon: 'dashboard', end: true },
+    { name: 'Commune Verification', path: ADMIN_PATHS.communeVerification, icon: 'how_to_reg' },
+    { name: 'Business Plan', path: ADMIN_PATHS.businessPlans, icon: 'description' },
+    { name: 'Progress Reporting', path: ADMIN_PATHS.progressReporting, icon: 'monitoring' },
+    { name: 'Knowledge Hub', path: ADMIN_PATHS.knowledge, icon: 'menu_book' },
+    { name: 'GESI / Reporting', path: ADMIN_PATHS.reporting, icon: 'bar_chart' }
   ];
 
   readonly portalUser = toSignal(this.auth.user$, { initialValue: this.auth.getPortalUser() });
@@ -151,7 +156,6 @@ export class DashboardShellComponent {
     this.languageMenuOpen.set(false);
   }
 
-  @HostListener('document:pointerdown', ['$event'])
   onDocumentPointerDown(event: PointerEvent): void {
     const target = event.target as Node;
     const langEl = this.languageMenuRef?.nativeElement;
@@ -166,7 +170,6 @@ export class DashboardShellComponent {
     }
   }
 
-  @HostListener('document:keydown.escape')
   onEscape(): void {
     this.languageMenuOpen.set(false);
     this.notifOpen.set(false);

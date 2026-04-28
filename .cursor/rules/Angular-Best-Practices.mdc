@@ -1,0 +1,11 @@
+---
+alwaysApply: true
+---
+
+- Use standalone components over NgModules for application features.
+- `standalone: true` may be omitted in Angular v20+, but existing explicit declarations can remain unless a related refactor touches the file.
+- Use signals/computed for component-local state where practical.
+- Keep feature routes lazy loaded.
+- Prefer host bindings/listeners inside the `host` object. `@HostListener` is allowed for document/window listeners when it is clearer and behavior-safe.
+- Use `NgOptimizedImage` for static and predictable image assets.
+  - For dynamic/user-provided URLs where dimensions are unknown, keep `<img>` with safe fallbacks and preserve layout.

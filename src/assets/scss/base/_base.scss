@@ -42,6 +42,15 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  --primary-color: #{fn.theme('primary')};
+  --accent-color: #{fn.theme('secondary')};
+  --warn-color: #{fn.theme('warning')};
+  --success-color: #{fn.theme('success')};
+  --danger-color: #{fn.theme('danger')};
+  --background-color: #{fn.theme('surface-muted')};
+  --surface-color: #{fn.theme('surface')};
+  --text-primary: #{fn.theme('text')};
+  --text-secondary: #{fn.theme('text-muted')};
 }
 
 .dark {
@@ -135,6 +144,63 @@
 
   html {
     font-size: var(--font-size);
+  }
+
+  .material-symbols-outlined {
+    font-size: 18px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    font-variation-settings: 'wght' 300, 'opsz' 18;
+  }
+
+  .icon-sm {
+    font-size: 16px;
+  }
+
+  .icon-md {
+    font-size: 18px;
+  }
+
+  .icon-lg {
+    font-size: 22px;
+  }
+
+  button .material-symbols-outlined,
+  .ui-btn .material-symbols-outlined,
+  .ui-autocomplete-wrap .material-symbols-outlined,
+  .filter-search-wrap .material-symbols-outlined {
+    font-size: 18px;
+  }
+
+  aside .material-symbols-outlined,
+  nav .material-symbols-outlined,
+  .sidebar .material-symbols-outlined,
+  .sidebar-nav .material-symbols-outlined {
+    font-size: 18px;
+  }
+
+  .dashboard-card-container .stat-card-icon .material-symbols-outlined,
+  app-dashboard-metric-cards .stat-card-icon .material-symbols-outlined {
+    font-size: 18px;
+  }
+
+  .text-primary-token {
+    color: var(--text-primary);
+  }
+
+  .text-secondary-token {
+    color: var(--text-secondary);
+  }
+
+  .bg-surface-token {
+    background-color: var(--surface-color);
+  }
+
+  .bg-background-token {
+    background-color: var(--background-color);
   }
 
   h1 {

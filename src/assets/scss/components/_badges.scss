@@ -1,6 +1,6 @@
 @use '../tools/functions' as fn;
 
-.badge {
+.ui-badge {
   display: inline-flex;
   align-items: center;
   border-radius: fn.radius('full');
@@ -9,7 +9,7 @@
   font-weight: fn.font-weight('semibold');
 }
 
-.badge-success {
+.ui-badge-success {
   background: color-mix(in srgb, fn.theme('success') 12%, white);
   color: fn.theme('success');
 }

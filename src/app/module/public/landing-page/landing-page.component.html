@@ -91,9 +91,7 @@
             @for (stat of stats; track stat.label) {
               <div class="px-6 py-8 text-center">
                 <div class="mb-3">
-                  @if (stat.iconSet === 'bootstrap') {
-                    <i [class]="'bi ' + stat.icon + ' text-lg text-[#0F2F8F]'"></i>
-                  } @else if (stat.iconSet === 'material') {
+                  @if (stat.iconSet === 'material') {
                     <span class="material-symbols-outlined text-[#0F2F8F]">{{ stat.icon }}</span>
                   } @else {
                     <svg viewBox="0 0 24 24" class="mx-auto h-5 w-5 text-[#0F2F8F]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -128,8 +126,6 @@
                     <div class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-sky-100/90 shadow-sm shadow-sky-900/5">
                       @if (item.iconSet === 'material') {
                         <span class="material-symbols-outlined text-[#0F2F8F]">{{ item.icon }}</span>
-                      } @else if (item.iconSet === 'bootstrap') {
-                        <i [class]="'bi ' + item.icon + ' text-[#0F2F8F]'"></i>
                       } @else {
                         <svg viewBox="0 0 24 24" class="h-5 w-5 text-[#0F2F8F]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                           <path [attr.d]="getFeatherPath(item.icon)"></path>
@@ -182,9 +178,7 @@
             @for (feature of features; track feature.title) {
               <div class="group rounded-2xl border border-emerald-100/70 bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-md">
                 <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br text-lg text-white shadow-md" [class]="feature.gradientClass">
-                  @if (feature.iconSet === 'bootstrap') {
-                    <i [class]="'bi ' + feature.icon + ' text-lg'"></i>
-                  } @else if (feature.iconSet === 'material') {
+                  @if (feature.iconSet === 'material') {
                     <span class="material-symbols-outlined">{{ feature.icon }}</span>
                   } @else {
                     <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -246,9 +240,7 @@
               @for (item of impactItems; track item.label) {
                 <div class="text-center">
                   <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-green-500/20 bg-green-600/20">
-                    @if (item.iconSet === 'bootstrap') {
-                      <i [class]="'bi ' + item.icon + ' text-xl text-green-400'"></i>
-                    } @else if (item.iconSet === 'material') {
+                    @if (item.iconSet === 'material') {
                       <span class="material-symbols-outlined text-green-400">{{ item.icon }}</span>
                     } @else {
                       <svg viewBox="0 0 24 24" class="h-5 w-5 text-green-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -326,8 +318,6 @@
               <div class="flex items-center gap-2">
                 @if (partner.iconSet === 'material') {
                   <span class="material-symbols-outlined text-gray-500">{{ partner.icon }}</span>
-                } @else if (partner.iconSet === 'bootstrap') {
-                  <i [class]="'bi ' + partner.icon + ' text-xl text-gray-500'"></i>
                 } @else {
                   <svg viewBox="0 0 24 24" class="h-5 w-5 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path [attr.d]="getFeatherPath(partner.icon)"></path>
@@ -359,7 +349,7 @@
               <div class="flex gap-3">
                 @for (social of socialLinks; track social.name) {
                   <a [href]="social.href" class="flex h-9 w-9 items-center justify-center rounded-lg bg-gray-800 transition-colors hover:bg-green-600">
-                    <i [class]="'bi ' + social.icon + ' text-sm'"></i>
+                    <span class="material-symbols-outlined icon-sm">{{ social.icon }}</span>
                   </a>
                 }
               </div>
@@ -384,11 +374,11 @@
                   <span>Ministry of Agriculture, Phnom Penh, Cambodia</span>
                 </li>
                 <li class="flex items-center gap-2.5">
-                  <i class="bi bi-telephone-fill text-green-500"></i>
+                  <span class="material-symbols-outlined text-green-500">call</span>
                   <span>+855 23 123 4567</span>
                 </li>
                 <li class="flex items-center gap-2.5">
-                  <i class="bi bi-envelope-fill text-green-500"></i>
+                  <span class="material-symbols-outlined text-green-500">mail</span>
                   <span>support@fommp.gov.kh</span>
                 </li>
               </ul>

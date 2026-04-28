@@ -1,1 +1,95 @@
 /* Component-scoped styles */
+
+:host ::ng-deep .committee-row-field .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+:host ::ng-deep .committee-modal-field .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+:host ::ng-deep .committee-modal-field .mat-mdc-text-field-wrapper {
+  min-height: 42px;
+  border-radius: 10px;
+  border-color: #dbe5f3;
+}
+
+:host ::ng-deep .committee-modal-field .mat-mdc-form-field-infix {
+  min-height: 42px;
+  padding-top: 9px;
+  padding-bottom: 9px;
+}
+
+:host ::ng-deep .committee-modal-field .mat-mdc-select-trigger,
+:host ::ng-deep .committee-modal-field input.mat-mdc-input-element {
+  line-height: 20px;
+}
+
+:host ::ng-deep .committee-modal-field .mat-mdc-form-field-icon-suffix {
+  padding-right: 10px;
+}
+
+:host ::ng-deep .committee-compact-field .mat-mdc-text-field-wrapper {
+  height: 44px;
+}
+
+:host ::ng-deep .committee-compact-field .mat-mdc-form-field-infix {
+  min-height: 44px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+:host ::ng-deep .committee-compact-field .mat-mdc-select-trigger {
+  height: 24px;
+}
+
+.committee-compact-field {
+  margin-bottom: -1.25em;
+}
+
+.committee-drawer-container {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  pointer-events: none;
+  background: transparent;
+}
+
+:host ::ng-deep .committee-drawer-container .mat-drawer-backdrop,
+:host ::ng-deep .committee-drawer-container .mat-drawer {
+  pointer-events: auto;
+}
+
+:host ::ng-deep .committee-drawer-container .mat-drawer-content {
+  display: none;
+}
+
+.committee-drawer-panel {
+  width: min(100%, 42rem);
+  border-left: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.committee-stat-chip {
+  min-height: 34px;
+}
+
+.committee-stat-icon {
+  font-size: 13px;
+  line-height: 1;
+  opacity: 0.88;
+}
+
+.committee-stat-label {
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.92);
+}
+
+.committee-stat-value {
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 700;
+  color: #fff;
+}

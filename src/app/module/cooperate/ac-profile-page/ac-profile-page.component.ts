@@ -1,6 +1,13 @@
-import { CommonModule } from '@angular/common';
-import { Component, ElementRef, ViewChild, signal } from '@angular/core';
+import { CommonModule, NgOptimizedImage } from '@angular/common';
+import { Component, ElementRef, ViewChild, computed, signal } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { FormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatTabsModule } from '@angular/material/tabs';
+import { MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { CooperativeLocationMapComponent } from '@/app/module/cooperate/cooperative-location-map/cooperative-location-map.component';
 
 type DossierDocRow = {
@@ -23,7 +30,19 @@ function formatDossierFileSize(bytes: number): string {
 @Component({
   selector: 'app-ac-profile-page',
   standalone: true,
-  imports: [CommonModule, FormsModule, CooperativeLocationMapComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    CooperativeLocationMapComponent,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatTabsModule,
+    MatTableModule,
+    MatTooltipModule,
+    NgOptimizedImage
+  ],
   templateUrl: './ac-profile-page.component.html',
   styleUrl: './ac-profile-page.component.scss',
 })
@@ -35,6 +54,7 @@ export class AcProfilePageComponent {
     { id: 'cooperative-info', label: 'Cooperative Info' },
     { id: 'dossier', label: 'Dossier' }
   ] as const;
+  readonly displayedDossierColumns = ['name', 'uploadDate', 'fileSize', 'actions'];
 
   readonly activeTab = signal<(typeof this.tabs)[number]['id']>('cooperative-info');
   readonly isEditing = signal(false);
@@ -57,6 +77,17 @@ export class AcProfilePageComponent {
     contactNumber: '+855 12 345 678',
     email: 'baray.coop@example.com'
   });
+  readonly legalStatusLabel = computed(() => {
+    const labels: Record<string, string> = {
+      registered: 'Registered',
+      pending: 'Pending Registration',
+      renewal: 'Under Renewal'
+    };
+    return labels[this.profile().legalStatus] ?? this.profile().legalStatus;
+  });
+  readonly activeTabIndex = computed(() =>
+    this.tabs.findIndex((tab) => tab.id === this.activeTab())
+  );
 
   dossierDocName = '';
   selectedFile: File | null = null;
@@ -66,6 +97,13 @@ export class AcProfilePageComponent {
 
   toggleEditing(): void {
     this.isEditing.set(!this.isEditing());
+  }
+
+  onTabIndexChange(index: number): void {
+    const nextTab = this.tabs[index];
+    if (nextTab) {
+      this.activeTab.set(nextTab.id);
+    }
   }
 
   openDossierDrawer(): void {
@@ -152,4 +190,5 @@ export class AcProfilePageComponent {
 
     this.closeDossierDrawer();
   }
+
 }

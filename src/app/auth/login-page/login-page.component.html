@@ -1,8 +1,11 @@
     <div class="relative flex min-h-screen">
       <img
-        [src]="backgroundImage"
+        [ngSrc]="backgroundImage"
+        fill
         alt=""
         aria-hidden="true"
+        sizes="100vw"
+        priority
         class="fixed inset-0 h-full w-full object-cover"
       />
       <div class="absolute inset-0 bg-black/30"></div>

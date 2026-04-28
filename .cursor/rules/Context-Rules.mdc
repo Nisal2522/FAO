@@ -1,0 +1,19 @@
+---
+alwaysApply: true
+---
+
+Always refer to the official Angular LLM context for the latest v21 coding standards:
+https://angular.dev/llms.txt
+https://angular.dev/assets/context/llms-full.txt
+
+Rule precedence for this repository:
+
+1. `UI-Standardization-Source-of-Truth.mdc` for all UI migration work.
+2. Component/service/angular best-practice rules when they do not conflict with pixel parity.
+3. File-local readability exceptions only when behavior and visual parity are preserved.
+
+Conflict resolution policy:
+
+- If a rule interpretation risks any UI drift, keep existing DOM/classes and use a safer directive-level migration.
+- Prefer incremental page-level changes over broad rewrites.
+- For ambiguous cases, preserve behavior first, then choose the least visually invasive option.

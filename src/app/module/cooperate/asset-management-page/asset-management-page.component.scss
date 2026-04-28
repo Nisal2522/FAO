@@ -1,1 +1,60 @@
-/* Component-scoped styles */
+:host ::ng-deep .mat-mdc-header-cell.mat-column-type,
+:host ::ng-deep .mat-mdc-cell.mat-column-type {
+  justify-content: flex-start !important;
+  text-align: left !important;
+}
+
+:host ::ng-deep .mat-mdc-header-cell.mat-column-type {
+  align-items: center;
+}
+
+:host ::ng-deep .mat-mdc-cell.mat-column-type .inline-flex {
+  justify-content: flex-start !important;
+}
+
+:host ::ng-deep .compact-field {
+  .mat-mdc-form-field-subscript-wrapper {
+    display: none;
+  }
+
+  .mdc-text-field--outlined {
+    --mdc-outlined-text-field-container-height: 42px;
+    --mdc-outlined-text-field-outline-color: #1e3a8a;
+    --mdc-outlined-text-field-hover-outline-color: #1e3a8a;
+    --mdc-outlined-text-field-focus-outline-color: #1e3a8a;
+    --mdc-outlined-text-field-outline-width: 1px;
+    --mdc-outlined-text-field-focus-outline-width: 1px;
+    border-radius: 6px;
+    background: #fff;
+  }
+
+  .mat-mdc-form-field-infix {
+    min-height: 42px;
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+
+  .mat-mdc-select-trigger {
+    min-height: 24px;
+  }
+
+  .mdc-floating-label {
+    color: #9ca3af;
+    font-size: 13px;
+  }
+
+  .mat-mdc-input-element::placeholder {
+    color: #9ca3af;
+    opacity: 1;
+    font-size: 13px;
+  }
+
+  .mat-mdc-select-placeholder {
+    color: #9ca3af;
+    font-size: 13px;
+  }
+
+  .mat-mdc-form-field-focus-overlay {
+    background: transparent;
+  }
+}

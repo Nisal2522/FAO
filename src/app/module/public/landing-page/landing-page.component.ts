@@ -60,27 +60,27 @@ export class LandingPageComponent implements OnInit, OnDestroy {
   ];
 
   readonly features = [
-    { iconSet: 'bootstrap', icon: 'bi-bar-chart-line-fill', title: 'Dashboard & Insights', description: 'Real-time analytics and comprehensive overview of cooperative performance', gradientClass: 'from-cyan-500 to-emerald-500' },
-    { iconSet: 'bootstrap', icon: 'bi-people-fill', title: 'Farmer & Land Management', description: 'Complete member profiles, land registration, and crop tracking', gradientClass: 'from-emerald-500 to-green-500' },
+    { iconSet: 'material', icon: 'bar_chart', title: 'Dashboard & Insights', description: 'Real-time analytics and comprehensive overview of cooperative performance', gradientClass: 'from-cyan-500 to-emerald-500' },
+    { iconSet: 'material', icon: 'groups', title: 'Farmer & Land Management', description: 'Complete member profiles, land registration, and crop tracking', gradientClass: 'from-emerald-500 to-green-500' },
     { iconSet: 'feather', icon: 'sprout', title: 'Crop Tracking', description: 'Monitor crop types, cultivation areas, and production data', gradientClass: 'from-lime-500 to-green-500' },
     { iconSet: 'material', icon: 'description', title: 'Business Plan Management', description: 'Submit, review, and track business plan approval workflows', gradientClass: 'from-sky-500 to-blue-500' },
-    { iconSet: 'bootstrap', icon: 'bi-box-seam-fill', title: 'Asset Management', description: 'Track equipment, inventory, and resource allocation efficiently', gradientClass: 'from-amber-500 to-orange-500' },
+    { iconSet: 'material', icon: 'inventory_2', title: 'Asset Management', description: 'Track equipment, inventory, and resource allocation efficiently', gradientClass: 'from-amber-500 to-orange-500' },
     { iconSet: 'feather', icon: 'git-branch', title: 'Committee Hierarchy', description: 'Manage organizational structure and member responsibilities', gradientClass: 'from-violet-500 to-indigo-500' },
     { iconSet: 'material', icon: 'menu_book', title: 'Knowledge Hub', description: 'Access agricultural resources, best practices, and training materials', gradientClass: 'from-pink-500 to-fuchsia-500' },
-    { iconSet: 'bootstrap', icon: 'bi-chat-dots-fill', title: 'AI Chatbot Support', description: '24/7 intelligent assistance for queries and guidance', gradientClass: 'from-purple-500 to-violet-500' },
-    { iconSet: 'bootstrap', icon: 'bi-graph-up-arrow', title: 'Reports & Analytics', description: 'Generate comprehensive reports and data-driven insights', gradientClass: 'from-cyan-500 to-blue-500' }
+    { iconSet: 'material', icon: 'chat', title: 'AI Chatbot Support', description: '24/7 intelligent assistance for queries and guidance', gradientClass: 'from-purple-500 to-violet-500' },
+    { iconSet: 'material', icon: 'trending_up', title: 'Reports & Analytics', description: 'Generate comprehensive reports and data-driven insights', gradientClass: 'from-cyan-500 to-blue-500' }
   ];
 
   readonly stats = [
-    { value: '447+', label: 'Registered Farmers', iconSet: 'bootstrap', icon: 'bi-people-fill' },
+    { value: '447+', label: 'Registered Farmers', iconSet: 'material', icon: 'groups' },
     { value: '120+', label: 'Cooperatives', iconSet: 'material', icon: 'apartment' },
     { value: '1.2K', label: 'Hectares Managed', iconSet: 'feather', icon: 'globe' },
-    { value: '15+', label: 'Provinces Covered', iconSet: 'bootstrap', icon: 'bi-geo-alt-fill' }
+    { value: '15+', label: 'Provinces Covered', iconSet: 'material', icon: 'location_on' }
   ];
 
   readonly aboutItems = [
     { iconSet: 'material', icon: 'admin_panel_settings', label: 'Government', desc: 'Oversight, approvals, and nationwide analytics.' },
-    { iconSet: 'bootstrap', icon: 'bi-buildings-fill', label: 'Cooperatives', desc: 'Member management, business plans, and resources.' },
+    { iconSet: 'material', icon: 'apartment', label: 'Cooperatives', desc: 'Member management, business plans, and resources.' },
     { iconSet: 'feather', icon: 'user', label: 'Farmers', desc: 'Profiles, land tracking, and training access.' }
   ];
 
@@ -114,22 +114,22 @@ export class LandingPageComponent implements OnInit, OnDestroy {
 
   readonly impactItems = [
     { iconSet: 'feather', icon: 'check-circle', label: 'Improved Transparency' },
-    { iconSet: 'bootstrap', icon: 'bi-graph-up-arrow', label: 'Better Yield Tracking' },
+    { iconSet: 'material', icon: 'trending_up', label: 'Better Yield Tracking' },
     { iconSet: 'material', icon: 'track_changes', label: 'Data-Driven Farming' },
-    { iconSet: 'bootstrap', icon: 'bi-database-fill', label: 'Centralized Records' }
+    { iconSet: 'material', icon: 'database', label: 'Centralized Records' }
   ];
 
   readonly partners = [
     { iconSet: 'feather', icon: 'sprout', name: 'FAO' },
     { iconSet: 'material', icon: 'public', name: 'PEARL Project' },
-    { iconSet: 'bootstrap', icon: 'bi-shield-fill-check', name: 'MAFF Cambodia' }
+    { iconSet: 'material', icon: 'verified_user', name: 'MAFF Cambodia' }
   ];
 
   readonly socialLinks = [
-    { name: 'Facebook', icon: 'bi-facebook', href: '#' },
-    { name: 'Twitter', icon: 'bi-twitter-x', href: '#' },
-    { name: 'LinkedIn', icon: 'bi-linkedin', href: '#' },
-    { name: 'YouTube', icon: 'bi-youtube', href: '#' }
+    { name: 'Facebook', icon: 'language', href: '#' },
+    { name: 'Twitter', icon: 'language', href: '#' },
+    { name: 'LinkedIn', icon: 'language', href: '#' },
+    { name: 'YouTube', icon: 'language', href: '#' }
   ];
 
   readonly quickLinks = [

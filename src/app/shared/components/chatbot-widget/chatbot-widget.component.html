@@ -5,7 +5,7 @@
     class="fixed bottom-6 right-6 z-30 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#032EA1] text-white shadow-lg transition-colors hover:bg-[#0447D4]"
     aria-label="Open chatbot"
   >
-    <i class="bi bi-chat-dots-fill text-lg"></i>
+    <span class="material-symbols-outlined icon-md">chat</span>
   </button>
 }
 
@@ -13,7 +13,7 @@
   <div class="fixed bottom-6 right-6 z-30 flex h-[560px] w-[360px] flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl max-sm:left-4 max-sm:right-4 max-sm:w-auto">
     <div class="flex items-center justify-between bg-gradient-to-r from-[#032EA1] to-[#0447D4] px-4 py-3 text-white">
       <div class="flex items-center gap-2">
-        <i class="bi bi-robot text-base"></i>
+        <span class="material-symbols-outlined icon-md">smart_toy</span>
         <div>
           <p class="text-sm font-semibold">Assistant</p>
           <p class="text-xs text-white/80">{{ modeTitle() }}</p>
@@ -25,7 +25,7 @@
         class="rounded-md p-1.5 transition-colors hover:bg-white/15"
         aria-label="Close chatbot"
       >
-        <i class="bi bi-x-lg text-sm"></i>
+        <span class="material-symbols-outlined icon-sm">close</span>
       </button>
     </div>
 
@@ -85,9 +85,9 @@
           >
             <div class="mb-1 flex items-center gap-1 text-[11px] opacity-75">
               @if (msg.role === 'user') {
-                <i class="bi bi-person-fill"></i>
+                <span class="material-symbols-outlined">person</span>
               } @else {
-                <i class="bi bi-robot"></i>
+                <span class="material-symbols-outlined">smart_toy</span>
               }
               <span>{{ msg.role === 'user' ? 'You' : msg.role === 'admin' ? 'Admin' : 'Assistant' }}</span>
             </div>
@@ -113,7 +113,7 @@
           class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#032EA1] text-white transition-colors hover:bg-[#0447D4]"
           aria-label="Send message"
         >
-          <i class="bi bi-send-fill text-xs"></i>
+          <span class="material-symbols-outlined icon-sm">send</span>
         </button>
       </div>
     </div>

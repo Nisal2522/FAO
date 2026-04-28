@@ -1,6 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { Component, computed, signal } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { FormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
 import { committeeMemberPortraitUrl } from '@/app/core/helpers/committee-portraits';
 
 type CommitteeMember = {
@@ -32,7 +40,18 @@ type CommitteePeriod = {
 @Component({
   selector: 'app-committee-structure-page',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatCheckboxModule,
+    MatSidenavModule,
+    MatDatepickerModule,
+    MatNativeDateModule
+  ],
   templateUrl: './committee-structure-page.component.html',
   styleUrl: './committee-structure-page.component.scss',
 })
@@ -150,14 +169,12 @@ export class CommitteeStructurePageComponent {
   ];
 
   readonly showAddModal = signal(false);
-  readonly addModalVisible = signal(false);
   readonly editingPeriodId = signal<string | null>(null);
   readonly selectedPeriod = signal('current');
+  readonly setActiveCommittee = signal(false);
   readonly committeeAssignments = signal<CommitteeAssignmentRow[]>([{ role: '', memberId: '' }]);
   readonly periodFrom = signal('');
   readonly periodTo = signal('');
-
-  private static readonly DRAWER_ANIM_MS = 200;
 
   readonly selectedEditingPeriodLabel = computed(() => {
     const id = this.editingPeriodId();
@@ -182,7 +199,6 @@ export class CommitteeStructurePageComponent {
     this.periodTo.set('');
     this.committeeAssignments.set([{ role: '', memberId: '' }]);
     this.showAddModal.set(true);
-    setTimeout(() => this.addModalVisible.set(true), 0);
   }
 
   openEditModal(periodId: string): void {
@@ -193,15 +209,11 @@ export class CommitteeStructurePageComponent {
     this.periodTo.set(period.to);
     this.committeeAssignments.set(period.assignments.map((a) => ({ ...a })));
     this.showAddModal.set(true);
-    setTimeout(() => this.addModalVisible.set(true), 0);
   }
 
   closeAddModal(): void {
-    this.addModalVisible.set(false);
-    setTimeout(() => {
-      this.showAddModal.set(false);
-      this.editingPeriodId.set(null);
-    }, CommitteeStructurePageComponent.DRAWER_ANIM_MS);
+    this.showAddModal.set(false);
+    this.editingPeriodId.set(null);
   }
 
   addAssignmentRow(): void {
@@ -217,5 +229,35 @@ export class CommitteeStructurePageComponent {
 
   updateAssignmentRow(index: number, key: keyof CommitteeAssignmentRow, value: string): void {
     this.committeeAssignments.update((rows) => rows.map((row, i) => (i === index ? { ...row, [key]: value } : row)));
+  }
+
+  periodFromDateValue(): Date | null {
+    return this.parseIsoDate(this.periodFrom());
+  }
+
+  periodToDateValue(): Date | null {
+    return this.parseIsoDate(this.periodTo());
+  }
+
+  onPeriodFromDateChange(value: Date | null): void {
+    this.periodFrom.set(this.toIsoDate(value));
+  }
+
+  onPeriodToDateChange(value: Date | null): void {
+    this.periodTo.set(this.toIsoDate(value));
+  }
+
+  private parseIsoDate(value: string): Date | null {
+    if (!value) return null;
+    const date = new Date(`${value}T00:00:00`);
+    return Number.isNaN(date.getTime()) ? null : date;
+  }
+
+  private toIsoDate(value: Date | null): string {
+    if (!value) return '';
+    const year = value.getFullYear();
+    const month = `${value.getMonth() + 1}`.padStart(2, '0');
+    const day = `${value.getDate()}`.padStart(2, '0');
+    return `${year}-${month}-${day}`;
   }
 }

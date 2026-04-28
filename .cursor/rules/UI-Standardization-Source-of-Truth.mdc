@@ -1,0 +1,14 @@
+---
+alwaysApply: true
+---
+
+UI standardization policy (authoritative for migration work):
+
+- Angular Material is required for interactive UI controls (buttons, inputs, selects, menus, dialogs, tables, tooltips, chips, autocomplete, etc.).
+- Tailwind and custom SCSS are allowed for layout, spacing, visual polish, responsive behavior, and branding tokens.
+- Preserve business logic and behavior during UI migration. No API contract, workflow, or state logic changes unless explicitly requested.
+- Pixel parity is mandatory for migration tasks:
+  - do not change spacing, typography, alignment, dimensions, color, or global layout.
+  - keep existing class names and wrapper structure while introducing Material directives/components safely.
+- Prefer incremental migration page-by-page and component-by-component.
+- For any change with visual regression risk, stop and propose a safer alternative before implementation.

@@ -5,14 +5,14 @@
         <div class="mb-2 flex items-center justify-between">
           <p class="stat-card-title text-[10px] font-medium leading-tight text-white/70 sm:text-[11px]">{{ card.label }}</p>
           <div class="stat-card-icon flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-amber-200/70 bg-white shadow-[0_0_0_1px_rgba(251,191,36,0.18),0_0_10px_rgba(251,191,36,0.28)] transition-transform duration-200 hover:scale-110">
-            <i [ngClass]="['bi', card.icon, 'text-blue-600']"></i>
+            <span [attr.class]="'material-symbols-outlined text-blue-600 ' + card.icon">{{ card.icon }}</span>
           </div>
         </div>
         @if (card.badge) {
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="stat-card-value text-xl font-bold tabular-nums sm:text-2xl">{{ card.value }}</span>
-            <span class="badge inline-flex items-center gap-0.5 rounded-md bg-emerald-400/20 px-1.5 py-0.5 text-[11px] font-bold tabular-nums text-emerald-100 ring-1 ring-emerald-300/30 sm:text-xs">
-              <i class="bi bi-graph-up-arrow"></i>
+            <span class="ui-badge inline-flex items-center gap-0.5 rounded-md bg-emerald-400/20 px-1.5 py-0.5 text-[11px] font-bold tabular-nums text-emerald-100 ring-1 ring-emerald-300/30 sm:text-xs">
+              <span class="material-symbols-outlined">trending_up</span>
               {{ card.badge }}
             </span>
           </div>

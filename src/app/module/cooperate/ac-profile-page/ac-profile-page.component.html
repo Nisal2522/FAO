@@ -4,7 +4,9 @@
       <div class="relative shrink-0">
         <div class="flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border-4 border-white/30 bg-white/20">
           <img
-            [src]="cooperativeLogoUrl"
+            [ngSrc]="cooperativeLogoUrl"
+            width="128"
+            height="128"
             alt="Prasat Sambor Rung Roeang Modern Agricultural Cooperative logo"
             class="h-full w-full object-cover"
           />
@@ -14,7 +16,7 @@
           class="absolute bottom-0 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-lg transition-colors hover:bg-gray-100"
           aria-label="Change cooperative logo"
         >
-          <i class="bi bi-pencil-fill text-[#032EA1]"></i>
+          <span class="material-symbols-outlined text-[#032EA1]">edit</span>
         </button>
       </div>
 
@@ -23,7 +25,7 @@
           <h1 class="text-3xl font-bold">Prasat Sambor Rung Roeang Modern Agricultural Cooperative</h1>
           <div class="flex flex-wrap items-center gap-2">
             <div class="inline-flex items-center gap-1 rounded-full bg-emerald-500 px-3 py-1 shadow-sm">
-              <i class="bi bi-check-circle-fill text-white"></i>
+              <span class="material-symbols-outlined text-white">check_circle</span>
               <span class="text-xs font-semibold text-white">Verified</span>
             </div>
             <div class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-3 py-1 shadow-sm">
@@ -45,7 +47,7 @@
 
         <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
           <div class="flex min-w-0 items-center gap-2">
-            <i class="bi bi-envelope-fill shrink-0 opacity-80"></i>
+            <span class="material-symbols-outlined shrink-0 opacity-80">mail</span>
             <a
               href="mailto:baray.coop@example.com"
               class="truncate text-sm font-medium underline decoration-white/70 underline-offset-2 transition-colors hover:text-white/95 hover:decoration-white"
@@ -54,11 +56,11 @@
             </a>
           </div>
           <div class="flex items-center gap-2">
-            <i class="bi bi-telephone-fill opacity-80"></i>
+            <span class="material-symbols-outlined opacity-80">call</span>
             <span class="text-sm">+855 12 345 678</span>
           </div>
           <div class="flex items-center gap-2">
-            <i class="bi bi-file-earmark-text-fill opacity-80"></i>
+            <span class="material-symbols-outlined opacity-80">description</span>
             <span class="text-sm">AC-KT-2024-157</span>
           </div>
         </div>
@@ -73,31 +75,26 @@
   }
 
   <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-    <div class="border-b border-gray-200">
-      <div class="flex overflow-x-auto">
-        @for (tab of tabs; track tab.id) {
-          <button
-            type="button"
-            (click)="activeTab.set(tab.id)"
-            [class]="activeTab() === tab.id ? 'px-6 py-4 text-sm font-medium whitespace-nowrap transition-colors text-[#032EA1] border-b-2 border-[#032EA1]' : 'px-6 py-4 text-sm font-medium whitespace-nowrap transition-colors text-gray-600 hover:text-gray-900'"
-          >
-            {{ tab.label }}
-          </button>
-        }
-      </div>
-    </div>
-
-    <div class="p-6">
-      @if (activeTab() === 'cooperative-info') {
-        <div class="space-y-6">
+    <mat-tab-group
+      class="ac-profile-tabs"
+      [selectedIndex]="activeTabIndex()"
+      (selectedIndexChange)="onTabIndexChange($event)"
+      mat-stretch-tabs="false"
+      [dynamicHeight]="true"
+      animationDuration="200ms"
+    >
+      <mat-tab label="Cooperative Info">
+        <div class="p-6">
+          <div class="space-y-6">
           <div class="flex items-center justify-between">
             <h3 class="text-lg font-semibold text-gray-900">Cooperative Information</h3>
             <button
+              mat-flat-button
               type="button"
               (click)="toggleEditing()"
-              class="btn btn-sm btn-primary"
+              class="ui-btn ui-btn-sm ui-btn-primary"
             >
-              <i class="bi bi-pencil-square"></i>
+              <span class="material-symbols-outlined">edit_square</span>
               {{ isEditing() ? 'Cancel' : 'Edit Information' }}
             </button>
           </div>
@@ -106,109 +103,132 @@
             <div class="md:col-span-2">
               <div class="grid grid-cols-1 gap-3 md:grid-cols-4">
                 <div>
-                  <label class="mb-1 block text-sm font-medium text-gray-700">Address</label>
-                  <input
-                    type="text"
-                    [ngModel]="profile().address"
-                    (ngModelChange)="profile.update((p) => ({ ...p, address: $event }))"
-                    [disabled]="!isEditing()"
-                    class="w-full rounded-lg border border-gray-300 px-4 py-2 outline-none disabled:bg-gray-50 disabled:text-gray-500"
-                    placeholder="Address"
-                  />
+                  <label class="mb-1 block text-xs font-medium text-slate-600">Address</label>
+                  <mat-form-field appearance="outline" class="w-full compact-field" [class.readonly-field]="!isEditing()">
+                    <input
+                      matInput
+                      type="text"
+                      [ngModel]="profile().address"
+                      (ngModelChange)="profile.update((p) => ({ ...p, address: $event }))"
+                      [readonly]="!isEditing()"
+                      placeholder="Address"
+                    />
+                  </mat-form-field>
                 </div>
                 <div>
-                  <label class="mb-1 block text-sm font-medium text-gray-700">City</label>
-                  <input
-                    type="text"
-                    [ngModel]="profile().city"
-                    (ngModelChange)="profile.update((p) => ({ ...p, city: $event }))"
-                    [disabled]="!isEditing()"
-                    class="w-full rounded-lg border border-gray-300 px-4 py-2 outline-none disabled:bg-gray-50 disabled:text-gray-500"
-                    placeholder="City"
-                  />
+                  <label class="mb-1 block text-xs font-medium text-slate-600">City</label>
+                  <mat-form-field appearance="outline" class="w-full compact-field" [class.readonly-field]="!isEditing()">
+                    <input
+                      matInput
+                      type="text"
+                      [ngModel]="profile().city"
+                      (ngModelChange)="profile.update((p) => ({ ...p, city: $event }))"
+                      [readonly]="!isEditing()"
+                      placeholder="City"
+                    />
+                  </mat-form-field>
                 </div>
                 <div>
-                  <label class="mb-1 block text-sm font-medium text-gray-700">Zip</label>
-                  <input
-                    type="text"
-                    [ngModel]="profile().zip"
-                    (ngModelChange)="profile.update((p) => ({ ...p, zip: $event }))"
-                    [disabled]="!isEditing()"
-                    class="w-full rounded-lg border border-gray-300 px-4 py-2 outline-none disabled:bg-gray-50 disabled:text-gray-500"
-                    placeholder="Zip"
-                  />
+                  <label class="mb-1 block text-xs font-medium text-slate-600">Zip</label>
+                  <mat-form-field appearance="outline" class="w-full compact-field" [class.readonly-field]="!isEditing()">
+                    <input
+                      matInput
+                      type="text"
+                      [ngModel]="profile().zip"
+                      (ngModelChange)="profile.update((p) => ({ ...p, zip: $event }))"
+                      [readonly]="!isEditing()"
+                      placeholder="Zip"
+                    />
+                  </mat-form-field>
                 </div>
                 <div>
-                  <label class="mb-1 block text-sm font-medium text-gray-700">Region</label>
-                  <input
-                    type="text"
-                    [ngModel]="profile().region"
-                    (ngModelChange)="profile.update((p) => ({ ...p, region: $event }))"
-                    [disabled]="!isEditing()"
-                    class="w-full rounded-lg border border-gray-300 px-4 py-2 outline-none disabled:bg-gray-50 disabled:text-gray-500"
-                    placeholder="Region"
-                  />
+                  <label class="mb-1 block text-xs font-medium text-slate-600">Region</label>
+                  <mat-form-field appearance="outline" class="w-full compact-field" [class.readonly-field]="!isEditing()">
+                    <input
+                      matInput
+                      type="text"
+                      [ngModel]="profile().region"
+                      (ngModelChange)="profile.update((p) => ({ ...p, region: $event }))"
+                      [readonly]="!isEditing()"
+                      placeholder="Region"
+                    />
+                  </mat-form-field>
                 </div>
               </div>
             </div>
 
             <div>
-              <label class="mb-1 block text-sm font-medium text-gray-700">Establishment Date</label>
-              <input
-                type="date"
-                [ngModel]="profile().establishmentDate"
-                (ngModelChange)="profile.update((p) => ({ ...p, establishmentDate: $event }))"
-                [disabled]="!isEditing()"
-                class="w-full rounded-lg border border-gray-300 px-4 py-2.5 outline-none disabled:bg-gray-50 disabled:text-gray-500"
-              />
+              <label class="mb-1 block text-xs font-medium text-slate-600">Establishment Date</label>
+              <mat-form-field appearance="outline" class="w-full compact-field" [class.readonly-field]="!isEditing()">
+                <input
+                  matInput
+                  type="date"
+                  [ngModel]="profile().establishmentDate"
+                  (ngModelChange)="profile.update((p) => ({ ...p, establishmentDate: $event }))"
+                  [readonly]="!isEditing()"
+                />
+              </mat-form-field>
             </div>
 
             <div>
-              <label class="mb-1 block text-sm font-medium text-gray-700">Legal Status</label>
-              <select
-                [ngModel]="profile().legalStatus"
-                (ngModelChange)="profile.update((p) => ({ ...p, legalStatus: $event }))"
-                [disabled]="!isEditing()"
-                class="w-full rounded-lg border border-gray-300 px-4 py-2.5 outline-none disabled:bg-gray-50 disabled:text-gray-500"
-              >
-                <option value="registered">Registered</option>
-                <option value="pending">Pending Registration</option>
-                <option value="renewal">Under Renewal</option>
-              </select>
+              <label class="mb-1 block text-xs font-medium text-slate-600">Legal Status</label>
+              <mat-form-field appearance="outline" class="w-full compact-field" [class.readonly-field]="!isEditing()">
+                @if (isEditing()) {
+                  <mat-select
+                    [ngModel]="profile().legalStatus"
+                    (ngModelChange)="profile.update((p) => ({ ...p, legalStatus: $event }))"
+                    placeholder="Select Legal Status"
+                  >
+                    <mat-option value="registered">Registered</mat-option>
+                    <mat-option value="pending">Pending Registration</mat-option>
+                    <mat-option value="renewal">Under Renewal</mat-option>
+                  </mat-select>
+                } @else {
+                  <input matInput type="text" [value]="legalStatusLabel()" readonly />
+                }
+              </mat-form-field>
             </div>
 
             <div>
-              <label class="mb-1 block text-sm font-medium text-gray-700">Primary Contact Name</label>
-              <input
-                type="text"
-                [ngModel]="profile().contactName"
-                (ngModelChange)="profile.update((p) => ({ ...p, contactName: $event }))"
-                [disabled]="!isEditing()"
-                class="w-full rounded-lg border border-gray-300 px-4 py-2.5 outline-none disabled:bg-gray-50 disabled:text-gray-500"
-              />
+              <label class="mb-1 block text-xs font-medium text-slate-600">Primary Contact Name</label>
+              <mat-form-field appearance="outline" class="w-full compact-field" [class.readonly-field]="!isEditing()">
+                <input
+                  matInput
+                  type="text"
+                  [ngModel]="profile().contactName"
+                  (ngModelChange)="profile.update((p) => ({ ...p, contactName: $event }))"
+                  [readonly]="!isEditing()"
+                  placeholder="Primary Contact Name"
+                />
+              </mat-form-field>
             </div>
 
             <div>
-              <label class="mb-1 block text-sm font-medium text-gray-700">Contact Number</label>
-              <input
-                type="tel"
-                [ngModel]="profile().contactNumber"
-                (ngModelChange)="profile.update((p) => ({ ...p, contactNumber: $event }))"
-                [disabled]="!isEditing()"
-                class="w-full rounded-lg border border-gray-300 px-4 py-2.5 outline-none disabled:bg-gray-50 disabled:text-gray-500"
-              />
+              <label class="mb-1 block text-xs font-medium text-slate-600">Contact Number</label>
+              <mat-form-field appearance="outline" class="w-full compact-field" [class.readonly-field]="!isEditing()">
+                <input
+                  matInput
+                  type="tel"
+                  [ngModel]="profile().contactNumber"
+                  (ngModelChange)="profile.update((p) => ({ ...p, contactNumber: $event }))"
+                  [readonly]="!isEditing()"
+                  placeholder="Contact Number"
+                />
+              </mat-form-field>
             </div>
 
             <div>
-              <label class="mb-1 block text-sm font-medium text-gray-700">Email</label>
-              <input
-                type="email"
-                [ngModel]="profile().email"
-                (ngModelChange)="profile.update((p) => ({ ...p, email: $event }))"
-                [disabled]="!isEditing()"
-                class="w-full rounded-lg border border-gray-300 px-4 py-2.5 outline-none disabled:bg-gray-50 disabled:text-gray-500"
-                placeholder="Enter cooperative email"
-              />
+              <label class="mb-1 block text-xs font-medium text-slate-600">Email</label>
+              <mat-form-field appearance="outline" class="w-full compact-field" [class.readonly-field]="!isEditing()">
+                <input
+                  matInput
+                  type="email"
+                  [ngModel]="profile().email"
+                  (ngModelChange)="profile.update((p) => ({ ...p, email: $event }))"
+                  [readonly]="!isEditing()"
+                  placeholder="Enter cooperative email"
+                />
+              </mat-form-field>
             </div>
 
             <div class="md:col-span-2">
@@ -232,68 +252,73 @@
               </button>
             </div>
           }
+          </div>
         </div>
-      }
+      </mat-tab>
 
-      @if (activeTab() === 'dossier') {
-        <div class="relative min-h-[420px] space-y-6">
+      <mat-tab label="Dossier">
+        <div class="relative min-h-[420px] space-y-6 p-6">
           <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <h3 class="text-lg font-semibold text-gray-900">Document Dossier</h3>
             @if (!dossierDrawerOpen()) {
               <button
+                mat-flat-button
                 type="button"
                 (click)="openDossierDrawer()"
-                class="btn btn-sm btn-primary shrink-0"
+                class="ui-btn ui-btn-sm ui-btn-primary shrink-0"
               >
-                <i class="bi bi-plus-lg"></i>
+                <span class="material-symbols-outlined">add</span>
                 Add Document
               </button>
             }
           </div>
 
-          <div class="overflow-hidden rounded-lg border border-gray-200 bg-white">
-            <table class="w-full">
-              <thead class="border-b border-gray-200 bg-gray-50">
-                <tr>
-                  <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-gray-600">Document Name</th>
-                  <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-gray-600">Upload Date</th>
-                  <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-gray-600">File Size</th>
-                  <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-gray-600">Actions</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-gray-100">
-                @if (dossierDocs().length === 0) {
-                  <tr>
-                    <td colspan="4" class="px-4 py-10 text-center text-sm text-gray-400">
-                      No documents yet. Click "Add Document" to upload.
-                    </td>
-                  </tr>
-                } @else {
-                  @for (doc of dossierDocs(); track doc.id) {
-                    <tr class="transition-colors hover:bg-blue-50/40">
-                      <td class="px-4 py-3 text-sm font-medium text-gray-900">{{ doc.name }}</td>
-                      <td class="px-4 py-3 text-sm text-gray-700">{{ doc.uploadDate }}</td>
-                      <td class="px-4 py-3 text-sm text-gray-700">{{ doc.fileSize }}</td>
-                      <td class="px-4 py-3">
-                        <div class="flex items-center gap-2">
-                          <button type="button" class="rounded p-1 hover:bg-gray-200" aria-label="View document">
-                            <i class="bi bi-file-earmark-text text-gray-600"></i>
-                          </button>
-                          <button
-                            type="button"
-                            (click)="removeDossierDoc(doc.id)"
-                            class="rounded p-1 hover:bg-gray-200"
-                            aria-label="Remove document"
-                          >
-                            <i class="bi bi-trash text-red-600"></i>
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  }
-                }
-              </tbody>
-            </table>
+          <div class="w-full min-w-0 overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-[0_4px_24px_-4px_rgba(3,46,161,0.08),0_2px_8px_-2px_rgba(0,0,0,0.06)]">
+            @if (dossierDocs().length === 0) {
+              <div class="px-4 py-10 text-center text-sm text-gray-400">
+                No documents yet. Click "Add Document" to upload.
+              </div>
+            } @else {
+              <table mat-table [dataSource]="dossierDocs()" class="w-full table-fixed border-collapse text-left">
+                <ng-container matColumnDef="name">
+                  <th mat-header-cell *matHeaderCellDef class="px-4 py-3 text-left text-xs font-semibold uppercase text-[#032EA1]">Document Name</th>
+                  <td mat-cell *matCellDef="let doc" class="px-4 py-3 text-sm font-medium text-gray-900">{{ doc.name }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="uploadDate">
+                  <th mat-header-cell *matHeaderCellDef class="px-4 py-3 text-left text-xs font-semibold uppercase text-[#032EA1]">Upload Date</th>
+                  <td mat-cell *matCellDef="let doc" class="px-4 py-3 text-sm text-gray-700">{{ doc.uploadDate }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="fileSize">
+                  <th mat-header-cell *matHeaderCellDef class="px-4 py-3 text-left text-xs font-semibold uppercase text-[#032EA1]">File Size</th>
+                  <td mat-cell *matCellDef="let doc" class="px-4 py-3 text-sm text-gray-700">{{ doc.fileSize }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="actions">
+                  <th mat-header-cell *matHeaderCellDef class="px-4 py-3 text-left text-xs font-semibold uppercase text-[#032EA1]">Actions</th>
+                  <td mat-cell *matCellDef="let doc" class="px-4 py-3">
+                    <div class="flex items-center gap-1">
+                      <button mat-icon-button type="button" aria-label="View document" matTooltip="View document">
+                        <span class="material-symbols-outlined text-gray-600">description</span>
+                      </button>
+                      <button
+                        mat-icon-button
+                        type="button"
+                        (click)="removeDossierDoc(doc.id)"
+                        aria-label="Remove document"
+                        matTooltip="Remove document"
+                      >
+                        <span class="material-symbols-outlined text-red-600">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedDossierColumns" class="border-b border-[#032EA1]/20 bg-white"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedDossierColumns;" class="transition-colors hover:bg-blue-50/40"></tr>
+              </table>
+            }
           </div>
 
           @if (dossierDrawerOpen()) {
@@ -319,23 +344,16 @@
                     class="rounded-lg p-1.5 text-white/90 transition-colors hover:bg-white/15"
                     aria-label="Close"
                   >
-                    <i class="bi bi-x-lg"></i>
+                    <span class="material-symbols-outlined">close</span>
                   </button>
                 </div>
               </div>
 
               <div class="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-4">
-                <div>
-                  <label class="mb-1 block text-xs font-medium text-gray-600">
-                    Document Name <span class="text-red-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g., Land Certificate"
-                    [(ngModel)]="dossierDocName"
-                    class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm outline-none"
-                  />
-                </div>
+                <mat-form-field appearance="outline" class="w-full">
+                  <mat-label>Document Name</mat-label>
+                  <input matInput type="text" placeholder="e.g., Land Certificate" [(ngModel)]="dossierDocName" />
+                </mat-form-field>
 
                 <input
                   #dossierFileInput
@@ -355,7 +373,7 @@
                   (drop)="onFileDrop($event)"
                   class="cursor-pointer rounded-lg border-2 border-dashed border-gray-300 bg-white p-8 text-center transition-colors hover:border-[#032EA1]"
                 >
-                  <i class="bi bi-upload mx-auto mb-3 block text-3xl text-gray-400"></i>
+                  <span class="material-symbols-outlined icon-lg mx-auto mb-3 block text-gray-400">upload</span>
                   <p class="mb-1 text-sm font-medium text-gray-700">Drag and drop to upload here or select file</p>
                   <p class="text-xs text-gray-500">PDF, DOC, DOCX, JPG, PNG (Max 10MB)</p>
                   @if (selectedFile) {
@@ -378,15 +396,15 @@
                   [disabled]="isDossierSubmitDisabled()"
                   class="inline-flex items-center gap-1.5 rounded-lg bg-[#032EA1] px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-[#0447D4] disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  <i class="bi bi-plus-lg"></i>
+                  <span class="material-symbols-outlined">add</span>
                   Add Document
                 </button>
               </div>
             </div>
           }
         </div>
-      }
-    </div>
+      </mat-tab>
+    </mat-tab-group>
   </div>
 </div>
   

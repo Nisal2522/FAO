@@ -1,0 +1,25 @@
+<div class="ui-autocomplete-wrap relative">
+  <mat-form-field class="ui-autocomplete-field w-full" subscriptSizing="dynamic">
+    <span matPrefix class="material-symbols-outlined search-prefix-icon">search</span>
+    <input
+      matInput
+      type="text"
+      class="filter-search-input w-full rounded-lg border border-gray-300 py-2 pr-3.5 text-[13px] outline-none focus:border-transparent focus:ring-2 focus:ring-[#032EA1]"
+      [value]="value()"
+      [placeholder]="placeholder()"
+      [attr.aria-label]="ariaLabel()"
+      [disabled]="disabled()"
+      [matAutocomplete]="autocompletePanel"
+      [matAutocompleteDisabled]="!showSuggestions()"
+      matAutocompletePosition="below"
+      (input)="onInput($event)"
+    />
+    <mat-autocomplete #autocompletePanel="matAutocomplete" class="ui-autocomplete-panel" (optionSelected)="onOptionSelected($event.option.value)">
+      @if (showSuggestions()) {
+        @for (option of filteredOptions(); track $index) {
+          <mat-option [value]="option">{{ getOptionLabel(option) }}</mat-option>
+        }
+      }
+    </mat-autocomplete>
+  </mat-form-field>
+</div>

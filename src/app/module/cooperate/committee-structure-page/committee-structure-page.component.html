@@ -5,40 +5,44 @@
           <p class="mt-1 text-[13px] text-gray-600">Manage your cooperative's leadership and committee hierarchy</p>
         </div>
         <button
+          mat-flat-button
           type="button"
           (click)="openAddModal()"
-          class="btn btn-sm btn-primary shadow-md"
+          class="ui-btn ui-btn-sm ui-btn-primary shadow-md"
         >
-          <i class="bi bi-plus-lg"></i>
+          <span class="material-symbols-outlined">add</span>
           Add New Committee
         </button>
       </div>
 
       <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
         <div class="flex items-start gap-4">
-          <i class="bi bi-calendar-event mt-0.5 shrink-0 text-gray-400"></i>
+          <span class="material-symbols-outlined mt-0.5 shrink-0 text-gray-400">event</span>
           <div class="min-w-0 flex-1">
             <label for="committee-version-history" class="mb-2 block text-sm font-medium text-gray-700">
               Committee Version History
             </label>
             <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
-              <select
-                id="committee-version-history"
-                [ngModel]="selectedPeriod()"
-                (ngModelChange)="selectedPeriod.set($event)"
-                class="w-full min-w-0 cursor-pointer rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm font-medium text-gray-900 shadow-sm outline-none focus:border-[#032EA1] focus:ring-2 focus:ring-[#032EA1] sm:max-w-xl sm:flex-1"
-                aria-label="Select committee term period"
-              >
-                @for (period of committeePeriods; track period.id) {
-                  <option [value]="period.id">{{ period.label }}</option>
-                }
-              </select>
+              <mat-form-field appearance="outline" class="w-full sm:max-w-xl sm:flex-1 committee-compact-field">
+                <mat-select
+                  id="committee-version-history"
+                  [ngModel]="selectedPeriod()"
+                  (ngModelChange)="selectedPeriod.set($event)"
+                  placeholder="Select Committee Term Period"
+                  aria-label="Select committee term period"
+                >
+                  @for (period of committeePeriods; track period.id) {
+                    <mat-option [value]="period.id">{{ period.label }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
               <button
+                mat-stroked-button
                 type="button"
                 (click)="openEditModal(selectedPeriod())"
-                class="btn btn-sm btn-outline-primary shrink-0"
+                class="ui-btn ui-btn-sm ui-btn-outline-primary shrink-0"
               >
-                <i class="bi bi-pencil"></i>
+                <span class="material-symbols-outlined">edit</span>
                 Edit
               </button>
             </div>
@@ -48,20 +52,20 @@
 
       <div class="rounded-xl border border-blue-800 bg-gradient-to-r from-[#032EA1] to-[#021c5e] p-3 text-white shadow-sm">
         <div class="grid grid-cols-1 gap-2 md:grid-cols-3">
-          <div class="flex items-center justify-center gap-2 rounded-lg bg-white/12 px-3 py-2 text-white ring-1 ring-white/20">
-            <i class="bi bi-people h-4 w-4 opacity-90"></i>
-            <span class="text-xs font-medium text-white/90">Total Committee Members</span>
-            <span class="text-sm font-bold">{{ currentCommittee.length }}</span>
+          <div class="committee-stat-chip flex items-center justify-center gap-2 rounded-lg bg-white/12 px-3 py-2 text-white ring-1 ring-white/20">
+            <span class="material-symbols-outlined committee-stat-icon">groups</span>
+            <span class="committee-stat-label">Total Committee Members</span>
+            <span class="committee-stat-value">{{ currentCommittee.length }}</span>
           </div>
-          <div class="flex items-center justify-center gap-2 rounded-lg bg-white/12 px-3 py-2 text-white ring-1 ring-white/20">
-            <i class="bi bi-calendar-event h-4 w-4 opacity-90"></i>
-            <span class="text-xs font-medium text-white/90">Term Period</span>
-            <span class="text-sm font-bold">2024 - 2026</span>
+          <div class="committee-stat-chip flex items-center justify-center gap-2 rounded-lg bg-white/12 px-3 py-2 text-white ring-1 ring-white/20">
+            <span class="material-symbols-outlined committee-stat-icon">event</span>
+            <span class="committee-stat-label">Term Period</span>
+            <span class="committee-stat-value">2024 - 2026</span>
           </div>
-          <div class="flex items-center justify-center gap-2 rounded-lg bg-white/12 px-3 py-2 text-white ring-1 ring-white/20">
-            <i class="bi bi-person h-4 w-4 opacity-90"></i>
-            <span class="text-xs font-medium text-white/90">Term Remaining</span>
-            <span class="text-sm font-bold">22 months</span>
+          <div class="committee-stat-chip flex items-center justify-center gap-2 rounded-lg bg-white/12 px-3 py-2 text-white ring-1 ring-white/20">
+            <span class="material-symbols-outlined committee-stat-icon">person</span>
+            <span class="committee-stat-label">Term Remaining</span>
+            <span class="committee-stat-value">22 months</span>
           </div>
         </div>
       </div>
@@ -138,20 +142,13 @@
         </div>
       </div>
 
-      @if (showAddModal()) {
-        <div
-          class="fixed inset-0 z-[1200] bg-black/40 transition-opacity duration-200"
-          [ngClass]="{ 'opacity-100': addModalVisible(), 'opacity-0': !addModalVisible() }"
-          aria-hidden="true"
-          (click)="closeAddModal()"
-        ></div>
-        <div
-          class="fixed inset-y-0 right-0 z-[1210] flex w-full max-w-2xl flex-col border-l border-gray-200 bg-gray-50 shadow-2xl transition-transform duration-200 ease-in-out"
-          [ngClass]="{ 'translate-x-0': addModalVisible(), 'translate-x-full': !addModalVisible() }"
-          role="dialog"
-          aria-modal="true"
+      <mat-drawer-container class="committee-drawer-container" [hasBackdrop]="true" (backdropClick)="closeAddModal()">
+        <mat-drawer
+          mode="over"
+          position="end"
+          [opened]="showAddModal()"
+          class="committee-drawer-panel"
           aria-labelledby="committee-drawer-title"
-          (click)="$event.stopPropagation()"
         >
           <div class="shrink-0 border-b border-white/10 bg-gradient-to-br from-[#032EA1] to-[#021c5e] px-5 py-3">
             <div class="flex items-center justify-between">
@@ -168,7 +165,7 @@
                 }
               </div>
               <button type="button" (click)="closeAddModal()" class="rounded-lg p-1.5 text-white/90 transition-colors hover:bg-white/15" aria-label="Close">
-                <i class="bi bi-x-lg"></i>
+                <span class="material-symbols-outlined">close</span>
               </button>
             </div>
           </div>
@@ -178,24 +175,34 @@
               <p class="mb-2 text-sm font-semibold text-gray-900">Committee Period</p>
               <div class="grid grid-cols-1 gap-2.5 md:grid-cols-2">
                 <div>
-                  <label class="mb-1 block text-xs font-medium text-gray-600">From</label>
-                  <input
-                    type="date"
-                    [ngModel]="periodFrom()"
-                    (ngModelChange)="periodFrom.set($event)"
-                    class="w-full rounded-lg border border-gray-300 bg-white px-3 py-1 text-[13px] outline-none focus:border-transparent focus:ring-2 focus:ring-[#032EA1]"
-                    aria-label="Committee period start date"
-                  />
+                  <label class="mb-1 block text-xs font-medium text-slate-600">From</label>
+                  <mat-form-field appearance="outline" class="w-full committee-modal-field">
+                    <input
+                      matInput
+                      [matDatepicker]="fromPicker"
+                      [ngModel]="periodFromDateValue()"
+                      (ngModelChange)="onPeriodFromDateChange($event)"
+                      placeholder="mm/dd/yyyy"
+                      aria-label="Committee period start date"
+                    />
+                    <mat-datepicker-toggle matIconSuffix [for]="fromPicker"></mat-datepicker-toggle>
+                    <mat-datepicker #fromPicker></mat-datepicker>
+                  </mat-form-field>
                 </div>
                 <div>
-                  <label class="mb-1 block text-xs font-medium text-gray-600">To</label>
-                  <input
-                    type="date"
-                    [ngModel]="periodTo()"
-                    (ngModelChange)="periodTo.set($event)"
-                    class="w-full rounded-lg border border-gray-300 bg-white px-3 py-1 text-[13px] outline-none focus:border-transparent focus:ring-2 focus:ring-[#032EA1]"
-                    aria-label="Committee period end date"
-                  />
+                  <label class="mb-1 block text-xs font-medium text-slate-600">To</label>
+                  <mat-form-field appearance="outline" class="w-full committee-modal-field">
+                    <input
+                      matInput
+                      [matDatepicker]="toPicker"
+                      [ngModel]="periodToDateValue()"
+                      (ngModelChange)="onPeriodToDateChange($event)"
+                      placeholder="mm/dd/yyyy"
+                      aria-label="Committee period end date"
+                    />
+                    <mat-datepicker-toggle matIconSuffix [for]="toPicker"></mat-datepicker-toggle>
+                    <mat-datepicker #toPicker></mat-datepicker>
+                  </mat-form-field>
                 </div>
               </div>
             </div>
@@ -204,42 +211,45 @@
               @for (row of committeeAssignments(); track $index; let index = $index) {
                 <div class="grid border-b border-gray-200 last:border-b-0" style="grid-template-columns: 2rem 1fr 1fr 2.5rem">
                   <div class="flex select-none items-center justify-center border-r border-gray-200 bg-gray-50 text-center text-xs font-semibold text-gray-400">{{ index + 1 }}</div>
-                  <div class="border-r border-gray-200 px-3 py-2.5">
-                    <select
-                      [ngModel]="row.role"
-                      (ngModelChange)="updateAssignmentRow(index, 'role', $event)"
-                      class="w-full rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm outline-none focus:border-transparent focus:ring-2 focus:ring-[#032EA1]"
-                    >
-                      <option value="">Role List</option>
-                      <option value="chairman">Chairman</option>
-                      <option value="secretary">Secretary</option>
-                      <option value="treasurer">Treasurer</option>
-                      <option value="auditor">Auditor</option>
-                      <option value="vice-chairman">Vice Chairman</option>
-                      <option value="member">Member</option>
-                    </select>
+                  <div class="border-r border-gray-200 px-3 py-2">
+                    <mat-form-field appearance="outline" class="w-full committee-row-field committee-modal-field">
+                      <mat-select
+                        [ngModel]="row.role"
+                        (ngModelChange)="updateAssignmentRow(index, 'role', $event)"
+                        placeholder="Role List"
+                      >
+                        <mat-option value="chairman">Chairman</mat-option>
+                        <mat-option value="secretary">Secretary</mat-option>
+                        <mat-option value="treasurer">Treasurer</mat-option>
+                        <mat-option value="auditor">Auditor</mat-option>
+                        <mat-option value="vice-chairman">Vice Chairman</mat-option>
+                        <mat-option value="member">Member</mat-option>
+                      </mat-select>
+                    </mat-form-field>
                   </div>
-                  <div class="border-r border-gray-200 px-3 py-2.5">
-                    <select
-                      [ngModel]="row.memberId"
-                      (ngModelChange)="updateAssignmentRow(index, 'memberId', $event)"
-                      class="w-full rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm outline-none focus:border-transparent focus:ring-2 focus:ring-[#032EA1]"
-                    >
-                      <option value="">Member List</option>
-                      @for (member of currentCommittee; track member.id) {
-                        <option [value]="member.id">{{ member.fullName }}</option>
-                      }
-                    </select>
+                  <div class="border-r border-gray-200 px-3 py-2">
+                    <mat-form-field appearance="outline" class="w-full committee-row-field committee-modal-field">
+                      <mat-select
+                        [ngModel]="row.memberId"
+                        (ngModelChange)="updateAssignmentRow(index, 'memberId', $event)"
+                        placeholder="Member List"
+                      >
+                        @for (member of currentCommittee; track member.id) {
+                          <mat-option [value]="member.id">{{ member.fullName }}</mat-option>
+                        }
+                      </mat-select>
+                    </mat-form-field>
                   </div>
                   <div class="flex items-center justify-center">
                     <button
+                      mat-button
                       type="button"
                       (click)="removeAssignmentRow(index)"
                       [disabled]="committeeAssignments().length === 1"
-                      class="btn btn-sm btn-ghost-danger p-1.5"
+                      class="ui-btn ui-btn-sm ui-btn-ghost-danger p-1.5"
                       [attr.aria-label]="'Remove row ' + (index + 1)"
                     >
-                      <i class="bi bi-trash"></i>
+                      <span class="material-symbols-outlined">delete</span>
                     </button>
                   </div>
                 </div>
@@ -248,34 +258,36 @@
 
             <div class="flex justify-start">
               <button
+                mat-stroked-button
                 type="button"
                 (click)="addAssignmentRow()"
-                class="btn btn-sm btn-outline-primary"
+                class="ui-btn ui-btn-sm ui-btn-outline-primary"
               >
-                <i class="bi bi-plus-lg"></i>
+                <span class="material-symbols-outlined">add</span>
                 Add Row
               </button>
             </div>
 
             <div class="rounded-xl border border-gray-200 bg-gray-50 p-3">
-              <label class="inline-flex items-center gap-3 text-sm font-medium text-gray-800">
-                <input type="checkbox" class="h-4 w-4 rounded border-gray-300 text-[#032EA1] focus:ring-[#032EA1]" />
-                <span>Set Active Committee</span>
-              </label>
+              <mat-checkbox [ngModel]="setActiveCommittee()" (ngModelChange)="setActiveCommittee.set($event)" color="primary">
+                Set Active Committee
+              </mat-checkbox>
             </div>
           </div>
 
           <div class="flex shrink-0 justify-end gap-2 border-t border-gray-200 bg-white px-5 py-3">
             <button
+              mat-stroked-button
               type="button"
               (click)="closeAddModal()"
-              class="btn btn-sm btn-outline-neutral"
+              class="ui-btn ui-btn-sm ui-btn-outline-neutral"
             >
               Cancel
             </button>
             <button
+              mat-flat-button
               type="button"
-              class="btn btn-sm btn-primary"
+              class="ui-btn ui-btn-sm ui-btn-primary"
             >
               @if (editingPeriodId()) {
                 Update Committee
@@ -284,7 +296,7 @@
               }
             </button>
           </div>
-        </div>
-      }
+        </mat-drawer>
+      </mat-drawer-container>
     </div>
   

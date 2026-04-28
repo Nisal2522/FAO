@@ -1,12 +1,12 @@
 @use '../tools/functions' as fn;
 @use '../tools/mixins';
 
-.card {
+.ui-card {
   @include mixins.card-surface;
   padding: fn.space(4);
 }
 
-.card-title {
+.ui-card-title {
   margin: 0 0 fn.space(2);
   color: fn.theme('text');
   font-weight: fn.font-weight('semibold');
@@ -14,10 +14,12 @@
 
 .dashboard-card-container {
   border-radius: fn.radius('xl');
-  background: linear-gradient(135deg, fn.theme('primary') 0%, #021c5e 100%);
+  background: linear-gradient(135deg, fn.theme('primary') 0%, color-mix(in srgb, fn.theme('primary') 55%, #000) 100%);
   padding: fn.space(4);
-  color: #fff;
-  box-shadow: 0 10px 18px -8px rgba(2, 28, 94, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+  color: fn.theme('surface');
+  box-shadow:
+    0 10px 18px -8px color-mix(in srgb, fn.theme('primary') 55%, #000),
+    0 0 0 1px color-mix(in srgb, fn.theme('surface') 10%, transparent) inset;
 
   @media (min-width: 640px) {
     padding: fn.space(5);
@@ -27,16 +29,16 @@
 .stat-card {
   min-width: 0;
   border-radius: fn.radius('lg');
-  background: rgba(255, 255, 255, 0.05);
+  background: color-mix(in srgb, fn.theme('surface') 5%, transparent);
   padding: 10px;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+  box-shadow: 0 0 0 1px color-mix(in srgb, fn.theme('surface') 10%, transparent) inset;
 }
 
 .stat-card-title {
   font-size: 10px;
   font-weight: fn.font-weight('medium');
   line-height: 1.2;
-  color: rgba(255, 255, 255, 0.7);
+  color: color-mix(in srgb, fn.theme('surface') 70%, transparent);
 
   @media (min-width: 640px) {
     font-size: 11px;
@@ -60,5 +62,5 @@
   align-items: center;
   justify-content: center;
   border-radius: fn.radius('md');
-  background: #fff;
+  background: fn.theme('surface');
 }

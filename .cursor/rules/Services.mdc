@@ -1,0 +1,8 @@
+---
+alwaysApply: true
+---
+
+Design services around a single responsibility
+- Use the `providedIn: 'root'` option for singleton services
+- Prefer `inject()` for new service dependencies.
+- Constructor injection is acceptable when it improves readability/testability; avoid mixing DI styles in the same class without reason.

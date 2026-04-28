@@ -1,7 +1,7 @@
 @use '../tools/functions' as fn;
 @use '../tools/mixins';
 
-.form-control {
+.ui-form-control {
   width: 100%;
   border: 1px solid fn.theme('border');
   border-radius: fn.radius('md');
@@ -14,7 +14,7 @@
 }
 
 .filter-toolbar {
-  border: 1px solid #e5e7eb;
+  border: 1px solid color-mix(in srgb, fn.theme('border') 70%, white);
   border-radius: fn.radius('xl');
   background: fn.theme('surface');
   padding: fn.space(3);
@@ -42,12 +42,12 @@
   left: fn.space(3);
   top: 50%;
   transform: translateY(-50%);
-  color: #9ca3af;
+  color: color-mix(in srgb, fn.theme('text-muted') 65%, white);
 }
 
 .filter-search-input {
   width: 100%;
-  border: 1px solid #d1d5db;
+  border: 1px solid fn.theme('border');
   border-radius: fn.radius('lg');
   background: fn.theme('surface');
   padding: fn.space(2) fn.space(4) fn.space(2) fn.space(10);
@@ -58,7 +58,7 @@
 
 .filter-search-input:focus {
   border-color: transparent;
-  box-shadow: 0 0 0 2px rgba(3, 46, 161, 0.22);
+  box-shadow: 0 0 0 2px color-mix(in srgb, fn.theme('primary') 22%, transparent);
 }
 
 .filter-actions {
@@ -68,7 +68,7 @@
 }
 
 .filter-select {
-  border: 1px solid #d1d5db;
+  border: 1px solid fn.theme('border');
   border-radius: fn.radius('lg');
   background: fn.theme('surface');
   padding: fn.space(2) fn.space(3);
@@ -79,5 +79,5 @@
 
 .filter-select:focus {
   border-color: transparent;
-  box-shadow: 0 0 0 2px rgba(3, 46, 161, 0.22);
+  box-shadow: 0 0 0 2px color-mix(in srgb, fn.theme('primary') 22%, transparent);
 }

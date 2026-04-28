@@ -6,7 +6,7 @@
 
       <app-dashboard-metric-cards [cards]="membershipCards()" />
 
-      <section class="card mt-4 overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-sm">
+      <section class="ui-card mt-4 overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-sm">
         <div class="relative border-b border-slate-100 bg-white px-3.5 py-3 sm:px-4 sm:py-3.5">
           <h2 class="text-[1.1rem] font-semibold tracking-tight text-slate-900">Upcoming trainings</h2>
         </div>
@@ -45,15 +45,15 @@
                   </div>
                   <div class="mt-2 flex flex-wrap gap-1.5">
                     <span class="inline-flex items-center gap-1.5 rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700 ring-1 ring-slate-200/80">
-                      <i class="bi bi-clock text-[#032EA1]"></i>
+                      <span class="material-symbols-outlined text-[#032EA1]">schedule</span>
                       {{ t.time }}
                     </span>
                     <span class="inline-flex items-center gap-1.5 rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700 ring-1 ring-slate-200/80">
-                      <i class="bi bi-geo-alt text-[#032EA1]"></i>
+                      <span class="material-symbols-outlined text-[#032EA1]">location_on</span>
                       <span class="max-w-[220px] truncate sm:max-w-none">{{ t.location }}</span>
                     </span>
                     <span class="inline-flex items-center gap-1.5 rounded-md bg-blue-50 px-2 py-0.5 text-xs font-semibold text-[#032EA1] ring-1 ring-blue-200/80">
-                      <i class="bi bi-mortarboard"></i>
+                      <span class="material-symbols-outlined">school</span>
                       Presented by {{ t.presenter }}
                     </span>
                   </div>
@@ -61,12 +61,13 @@
 
                 <div class="w-full shrink-0 border-t border-slate-100 pt-2.5 lg:w-[210px] lg:border-t-0 lg:pt-0">
                   <button
+                    mat-flat-button
                     type="button"
                     (click)="openRegisterModal(t.id)"
                     [disabled]="isTrainingFull(t.joinedCount, t.capacity)"
-                    class="btn btn-sm btn-primary disabled:cursor-not-allowed disabled:opacity-50"
+                    class="ui-btn ui-btn-sm ui-btn-primary disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    <i class="bi bi-person-plus"></i>
+                    <span class="material-symbols-outlined">person_add</span>
                     Register
                   </button>
                   <p class="mt-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">Registered members</p>
@@ -95,7 +96,7 @@
                 }
               </div>
               <button type="button" (click)="closeRegistration()" class="rounded-md p-1 text-white/90 hover:bg-white/10 hover:text-white" aria-label="Close">
-                <i class="bi bi-x-lg"></i>
+                <span class="material-symbols-outlined">close</span>
               </button>
             </header>
             <div class="grid flex-1 gap-4 overflow-y-auto p-4 lg:grid-cols-2">
@@ -103,12 +104,13 @@
                 <div class="flex items-center justify-between gap-3">
                   <h4 class="text-sm font-semibold text-gray-900">Add members</h4>
                   <button
+                    mat-stroked-button
                     type="button"
                     (click)="addAllMembersToTraining()"
                     [disabled]="!selectedTraining() || availableSeats() <= 0 || filteredMembers().length === 0"
-                    class="btn btn-sm btn-outline-primary disabled:cursor-not-allowed disabled:opacity-50"
+                    class="ui-btn ui-btn-sm ui-btn-outline-primary disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    <i class="bi bi-plus-lg"></i>
+                    <span class="material-symbols-outlined">add</span>
                     Add All
                   </button>
                 </div>
@@ -116,15 +118,13 @@
                 <div class="mt-3">
                   <label class="block">
                     <span class="mb-1 block text-xs font-medium text-gray-600">Search members</span>
-                    <div class="relative">
-                      <i class="bi bi-search pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
-                      <input
-                        [ngModel]="memberSearch()"
-                        (ngModelChange)="memberSearch.set($event)"
-                        placeholder="Search by member name"
-                        class="w-full rounded-md border border-gray-300 bg-white py-2 pl-9 pr-3 text-sm outline-none focus:border-[#032EA1] focus:ring-2 focus:ring-[#032EA1]/20"
-                      />
-                    </div>
+                    <app-ui-autocomplete
+                      [value]="memberSearch()"
+                      [showSuggestions]="false"
+                      placeholder="Search by member name"
+                      ariaLabel="Search members"
+                      (valueChange)="onMemberSearchChange($event)"
+                    />
                   </label>
                 </div>
                 <div class="mt-3 max-h-[320px] space-y-2 overflow-y-auto pr-1">
@@ -140,12 +140,13 @@
                           <p class="text-[11px] text-gray-500">{{ member.id }}</p>
                         </div>
                         <button
+                          mat-flat-button
                           type="button"
                           (click)="addMemberToTraining(member.id)"
                           [disabled]="!selectedTraining() || availableSeats() <= 0"
-                          class="btn btn-sm btn-primary disabled:cursor-not-allowed disabled:opacity-50"
+                          class="ui-btn ui-btn-sm ui-btn-primary disabled:cursor-not-allowed disabled:opacity-50"
                         >
-                          <i class="bi bi-plus-lg"></i>
+                          <span class="material-symbols-outlined">add</span>
                           Add
                         </button>
                       </div>
@@ -174,8 +175,8 @@
                         <div class="flex items-center justify-between gap-2">
                           <p class="text-sm font-semibold text-gray-900">{{ member.name }}</p>
                           <div class="flex items-center gap-2">
-                            <span class="badge inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-700 ring-1 ring-emerald-200">
-                              <i class="bi bi-patch-check"></i>
+                            <span class="ui-badge inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-700 ring-1 ring-emerald-200">
+                              <span class="material-symbols-outlined">verified</span>
                               Added
                             </span>
                             <button
@@ -183,7 +184,7 @@
                               (click)="removeMemberFromTraining(member.id)"
                               class="inline-flex items-center gap-1 rounded-md border border-rose-200 bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-700 transition hover:bg-rose-100"
                             >
-                              <i class="bi bi-trash"></i>
+                              <span class="material-symbols-outlined">delete</span>
                               Remove
                             </button>
                           </div>
@@ -201,9 +202,10 @@
             <div class="border-t border-gray-200 bg-white px-5 py-3">
               <div class="flex justify-end">
                 <button
+                  mat-flat-button
                   type="button"
                   (click)="closeRegistration()"
-                  class="btn btn-sm btn-primary"
+                  class="ui-btn ui-btn-sm ui-btn-primary"
                 >
                   Done
                 </button>
@@ -214,14 +216,14 @@
       }
 
       <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div class="card rounded-xl border border-gray-200 bg-white p-5 shadow-sm lg:col-span-2">
+        <div class="ui-card rounded-xl border border-gray-200 bg-white p-5 shadow-sm lg:col-span-2">
           <div class="mb-5 flex flex-wrap items-start justify-between gap-4">
             <div>
               <h3 class="text-[1.02rem] font-semibold text-gray-900">Members by Area</h3>
               <p class="mt-1 text-[12px] text-gray-500">Geographic spread of registered members across Cambodia.</p>
             </div>
             <div class="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1 text-[12px] font-medium text-[#0F2F8F]">
-              <i class="bi bi-geo-alt"></i>
+              <span class="material-symbols-outlined">location_on</span>
               Total mapped members: {{ totalMappedMembers() }}
             </div>
           </div>
@@ -257,7 +259,7 @@
           </div>
         </div>
 
-        <div class="card rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+        <div class="ui-card rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
           <div class="mb-3 flex items-center justify-between">
             <div>
               <h3 class="text-[1.02rem] font-semibold text-gray-900">Gender Distribution</h3>
@@ -300,7 +302,7 @@
           </div>
         </div>
 
-        <div class="card rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+        <div class="ui-card rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
           <div class="mb-3 flex items-center justify-between">
             <div>
               <h3 class="text-[1.02rem] font-semibold text-gray-900">Age Group Distribution</h3>
@@ -340,10 +342,10 @@
         </div>
       </div>
 
-      <div class="card rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+      <div class="ui-card rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
         <div class="mb-6 flex items-center justify-between">
           <h3 class="text-[1.1rem] font-semibold text-gray-900">Business Plan Status</h3>
-          <i class="bi bi-file-text text-[#032EA1]"></i>
+          <span class="material-symbols-outlined text-[#032EA1]">description</span>
         </div>
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div>
@@ -352,7 +354,7 @@
                 <p class="text-sm text-gray-600">Current Status</p>
                 <p class="mt-1 text-2xl font-bold text-emerald-700">Approved</p>
               </div>
-              <i class="bi bi-check-circle-fill text-emerald-600"></i>
+              <span class="material-symbols-outlined text-emerald-600">check_circle</span>
             </div>
             <div class="space-y-3">
               <div class="rounded-lg border border-gray-200 p-4">
@@ -367,7 +369,7 @@
               <div class="rounded-lg border border-gray-200 p-4">
                 <p class="mb-2 text-sm font-medium text-gray-700">Approved Date</p>
                 <div class="flex items-center gap-2 text-sm text-gray-600">
-                  <i class="bi bi-calendar3"></i>
+                  <span class="material-symbols-outlined">calendar_month</span>
                   <span>March 15, 2024</span>
                 </div>
               </div>
@@ -379,7 +381,7 @@
               @for (m of milestones; track m.name) {
                 <div class="flex items-center justify-between rounded-lg border border-gray-200 bg-gray-50 p-3">
                   <div class="flex items-center gap-2">
-                    <i class="bi bi-clock text-blue-600"></i>
+                    <span class="material-symbols-outlined text-blue-600">schedule</span>
                     <span class="text-sm text-gray-900">{{ m.name }}</span>
                   </div>
                   <span class="text-xs text-gray-600">Due: {{ m.due }}</span>
@@ -388,7 +390,7 @@
             </div>
             <div class="rounded-lg border border-orange-200 bg-orange-50 p-4">
               <div class="flex items-start gap-3">
-                <i class="bi bi-exclamation-triangle-fill mt-0.5 text-orange-600"></i>
+                <span class="material-symbols-outlined mt-0.5 text-orange-600">warning</span>
                 <div>
                   <p class="text-sm font-semibold text-orange-900">2 Activities Overdue</p>
                   <p class="mt-1 text-xs text-orange-700">
@@ -402,7 +404,7 @@
       </div>
 
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <div class="card rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+        <div class="ui-card rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
           <h3 class="mb-5 text-[1.02rem] font-semibold text-gray-900">Crop Distribution</h3>
           <div class="space-y-4">
             @for (item of cropDistributionData; track item.crop; let i = $index) {
@@ -424,7 +426,7 @@
           </div>
         </div>
 
-        <div class="card rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+        <div class="ui-card rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
           <h3 class="mb-5 text-[1.02rem] font-semibold text-gray-900">Livestock Distribution</h3>
           <div class="space-y-4">
             @for (item of livestockData; track item.type; let i = $index) {
@@ -447,22 +449,22 @@
         </div>
       </div>
 
-      <div class="card rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+      <div class="ui-card rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
         <div class="mb-6 flex items-center justify-between">
           <h3 class="text-[1.02rem] font-semibold text-gray-900">Asset Overview</h3>
-          <i class="bi bi-box-seam text-[#032EA1]"></i>
+          <span class="material-symbols-outlined text-[#032EA1]">inventory_2</span>
         </div>
         <div class="mb-6 grid grid-cols-1 gap-4 md:grid-cols-4">
           @for (a of assetSummaryCards(); track a.label) {
-            <div class="card rounded-lg border p-4" [ngClass]="a.cardClass">
+            <div [class]="'ui-card rounded-lg border p-4 ' + a.cardClass">
               <p class="text-sm text-gray-600">{{ a.label }}</p>
-              <p class="mt-2 text-3xl font-bold" [ngClass]="a.valueClass">{{ a.value }}</p>
+              <p [class]="'mt-2 text-3xl font-bold ' + a.valueClass">{{ a.value }}</p>
             </div>
           }
         </div>
         <div class="rounded-lg border border-red-200 bg-red-50 p-4">
           <div class="flex items-start gap-3">
-            <i class="bi bi-exclamation-triangle-fill mt-0.5 text-red-600"></i>
+            <span class="material-symbols-outlined mt-0.5 text-red-600">warning</span>
             <div>
               <p class="text-sm font-semibold text-red-900">2 Assets Overdue for Maintenance</p>
               <ul class="mt-2 space-y-1 text-xs text-red-700">
@@ -474,15 +476,15 @@
         </div>
       </div>
 
-      <div class="card rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+      <div class="ui-card rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
         <div class="mb-6 flex items-center justify-between">
           <h3 class="text-[1.02rem] font-semibold text-gray-900">Knowledge & Training Metrics</h3>
-          <i class="bi bi-book text-[#032EA1]"></i>
+          <span class="material-symbols-outlined text-[#032EA1]">menu_book</span>
         </div>
         <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
           @for (m of knowledgeMetrics; track m.label) {
-            <div class="card rounded-lg border p-6" [ngClass]="m.cardClass">
-              <i [ngClass]="['bi', m.icon, 'mb-3', 'text-2xl', m.iconClass]"></i>
+            <div [class]="'ui-card rounded-lg border p-6 ' + m.cardClass">
+              <span [class]="'material-symbols-outlined icon-md mb-3 ' + m.iconClass">{{ m.icon }}</span>
               <p class="text-sm text-gray-600">{{ m.label }}</p>
               <p class="mt-2 text-3xl font-bold text-gray-900">{{ m.value }}</p>
               <p class="mt-2 text-xs text-gray-500">{{ m.note }}</p>

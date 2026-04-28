@@ -1,7 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { Component, ElementRef, ViewChild, computed, inject, signal } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { UiAutocompleteComponent } from '@/app/common-component/ui-autocomplete/ui-autocomplete.component';
 
 type PlanStatus = 'Approved' | 'Under Review' | 'Rejected' | 'Draft';
 type PlanRow = {
@@ -110,7 +112,7 @@ const PLAN_PREFILL_BY_ID: Record<string, Record<string, string>> = {
 @Component({
   selector: 'app-business-plan-page',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, UiAutocompleteComponent, MatButtonModule],
   templateUrl: './business-plan-page.component.html',
   styleUrl: './business-plan-page.component.scss',
 })
@@ -186,6 +188,10 @@ export class BusinessPlanPageComponent {
       return matchesSearch && matchesStatus;
     });
   });
+
+  onHistorySearchChange(value: string): void {
+    this.historySearch.set(value);
+  }
 
   constructor() {
     const prefill = this.selectedPlan() ? PLAN_PREFILL_BY_ID[this.selectedPlan()!.id] ?? {} : {};

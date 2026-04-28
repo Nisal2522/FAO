@@ -1,6 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, HostListener, ViewChild, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { FormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSortModule, Sort } from '@angular/material/sort';
+import { MatSelectModule } from '@angular/material/select';
+import { MatTableModule } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
 import { farmerMemberPortraitUrl } from '@/app/core/helpers/committee-portraits';
 
@@ -48,7 +54,7 @@ const DRAWER_ANIM_MS = 200;
 @Component({
   selector: 'app-member360-form-page',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatTableModule, MatSortModule],
   templateUrl: './member360-form-page.component.html',
   styleUrl: './member360-form-page.component.scss',
 })
@@ -56,7 +62,6 @@ export class Member360FormPageComponent {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
 
-  @ViewChild('certDropdownRef') certDropdownRef?: ElementRef<HTMLDivElement>;
   readonly tabs: { id: MemberTab; label: string }[] = [
     { id: 'profile', label: 'Profile' },
     { id: 'land', label: 'Land' },
@@ -65,6 +70,9 @@ export class Member360FormPageComponent {
   ];
   readonly certOptions = ['USDA-NOP', 'EU Organic', 'JAS', 'GLOBAL G.A.P.'];
   readonly cropOptions = ['Rice', 'Cassava', 'Corn', 'Coconut', 'Banana', 'Pepper', 'Vegetables'];
+  readonly landDisplayedColumns: string[] = ['name', 'extend', 'status', 'certifications', 'actions'];
+  readonly cropDisplayedColumns: string[] = ['landName', 'cropName', 'yield', 'plants', 'actions'];
+  readonly docDisplayedColumns: string[] = ['docName', 'landName', 'uploadDate', 'fileSize', 'actions'];
 
   readonly activeTab = signal<MemberTab>('profile');
   readonly profileImage = signal<string | null>(null);
@@ -76,6 +84,9 @@ export class Member360FormPageComponent {
   readonly landRows = signal<LandRow[]>([]);
   readonly cropRows = signal<CropRow[]>([]);
   readonly docRows = signal<DocRow[]>([]);
+  readonly landSortState = signal<Sort>({ active: '', direction: '' });
+  readonly cropSortState = signal<Sort>({ active: '', direction: '' });
+  readonly docSortState = signal<Sort>({ active: '', direction: '' });
 
   readonly landPanelOpen = signal(false);
   readonly landPanelVisible = signal(false);
@@ -88,8 +99,6 @@ export class Member360FormPageComponent {
   readonly docPanelOpen = signal(false);
   readonly docPanelVisible = signal(false);
   readonly docEditRow = signal<number | null>(null);
-
-  readonly certDropdownOpen = signal(false);
 
   landForm: LandRow = { ...EMPTY_LAND };
   cropForm: CropRow = { ...EMPTY_CROP };
@@ -109,18 +118,75 @@ export class Member360FormPageComponent {
     contactPersonPhone: ''
   };
 
+  readonly sortedLandRows = computed(() => {
+    const rows = this.landRows();
+    const sort = this.landSortState();
+    if (!sort.active || !sort.direction) return rows;
+    const dir = sort.direction === 'asc' ? 1 : -1;
+    return [...rows].sort((a, b) => {
+      switch (sort.active) {
+        case 'name':
+          return a.name.localeCompare(b.name) * dir;
+        case 'extend':
+          return (Number(a.extend) - Number(b.extend)) * dir;
+        case 'status':
+          return a.status.localeCompare(b.status) * dir;
+        case 'certifications':
+          return a.certifications.join(', ').localeCompare(b.certifications.join(', ')) * dir;
+        default:
+          return 0;
+      }
+    });
+  });
+
+  readonly sortedCropRows = computed(() => {
+    const rows = this.cropRows();
+    const sort = this.cropSortState();
+    if (!sort.active || !sort.direction) return rows;
+    const dir = sort.direction === 'asc' ? 1 : -1;
+    return [...rows].sort((a, b) => {
+      switch (sort.active) {
+        case 'landName':
+          return a.landName.localeCompare(b.landName) * dir;
+        case 'cropName':
+          return a.cropName.localeCompare(b.cropName) * dir;
+        case 'yield':
+          return a.yield.localeCompare(b.yield) * dir;
+        case 'plants':
+          return a.plants.localeCompare(b.plants) * dir;
+        default:
+          return 0;
+      }
+    });
+  });
+
+  readonly sortedDocRows = computed(() => {
+    const rows = this.docRows();
+    const sort = this.docSortState();
+    if (!sort.active || !sort.direction) return rows;
+    const dir = sort.direction === 'asc' ? 1 : -1;
+    return [...rows].sort((a, b) => {
+      switch (sort.active) {
+        case 'docName':
+          return a.docName.localeCompare(b.docName) * dir;
+        case 'landName':
+          return a.landName.localeCompare(b.landName) * dir;
+        case 'uploadDate':
+          return a.uploadDate.localeCompare(b.uploadDate) * dir;
+        case 'fileSize':
+          return a.fileSize.localeCompare(b.fileSize) * dir;
+        default:
+          return 0;
+      }
+    });
+  });
+
   constructor() {
     const stateMember = (history.state?.member ?? null) as MemberData | null;
     if (stateMember) {
       this.memberData.set(stateMember);
       this.hydrateEditData(stateMember);
     }
-  }
-
-  @HostListener('document:mousedown', ['$event'])
-  onDocMouseDown(event: MouseEvent): void {
-    const el = this.certDropdownRef?.nativeElement;
-    if (el && !el.contains(event.target as Node)) this.certDropdownOpen.set(false);
   }
 
   goMembers(): void {
@@ -182,7 +248,6 @@ export class Member360FormPageComponent {
       this.landPanelOpen.set(false);
       this.landEditRow.set(null);
       this.landForm = { ...EMPTY_LAND };
-      this.certDropdownOpen.set(false);
     }, DRAWER_ANIM_MS);
   }
 
@@ -197,12 +262,18 @@ export class Member360FormPageComponent {
     this.landRows.update((rows) => rows.filter((_, i) => i !== index));
   }
 
-  toggleCert(cert: string): void {
-    const exists = this.landForm.certifications.includes(cert);
-    this.landForm = {
-      ...this.landForm,
-      certifications: exists ? this.landForm.certifications.filter((c) => c !== cert) : [...this.landForm.certifications, cert]
-    };
+  onLandSortChange(sort: Sort): void {
+    this.landSortState.set(sort);
+  }
+
+  openEditLandFromRow(row: LandRow): void {
+    const index = this.landRows().indexOf(row);
+    if (index >= 0) this.openEditLand(index);
+  }
+
+  deleteLandFromRow(row: LandRow): void {
+    const index = this.landRows().indexOf(row);
+    if (index >= 0) this.deleteLand(index);
   }
 
   openNewCrop(): void {
@@ -239,6 +310,20 @@ export class Member360FormPageComponent {
 
   deleteCrop(index: number): void {
     this.cropRows.update((rows) => rows.filter((_, i) => i !== index));
+  }
+
+  onCropSortChange(sort: Sort): void {
+    this.cropSortState.set(sort);
+  }
+
+  openEditCropFromRow(row: CropRow): void {
+    const index = this.cropRows().indexOf(row);
+    if (index >= 0) this.openEditCrop(index);
+  }
+
+  deleteCropFromRow(row: CropRow): void {
+    const index = this.cropRows().indexOf(row);
+    if (index >= 0) this.deleteCrop(index);
   }
 
   openNewDoc(): void {
@@ -288,6 +373,20 @@ export class Member360FormPageComponent {
 
   deleteDoc(index: number): void {
     this.docRows.update((rows) => rows.filter((_, i) => i !== index));
+  }
+
+  onDocSortChange(sort: Sort): void {
+    this.docSortState.set(sort);
+  }
+
+  openEditDocFromRow(row: DocRow): void {
+    const index = this.docRows().indexOf(row);
+    if (index >= 0) this.openEditDoc(index);
+  }
+
+  deleteDocFromRow(row: DocRow): void {
+    const index = this.docRows().indexOf(row);
+    if (index >= 0) this.deleteDoc(index);
   }
 
   private hydrateEditData(member: MemberData): void {

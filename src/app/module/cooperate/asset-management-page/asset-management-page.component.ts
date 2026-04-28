@@ -1,6 +1,12 @@
 import { CommonModule } from '@angular/common';
 import { Component, computed, signal } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { FormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatTableModule } from '@angular/material/table';
+import { UiAutocompleteComponent } from '@/app/common-component/ui-autocomplete/ui-autocomplete.component';
 
 type UsageLogRow = {
   id: string;
@@ -155,7 +161,7 @@ const INITIAL_DISPOSAL_REQUESTS: DisposalRequestRow[] = [
 @Component({
   selector: 'app-asset-management-page',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, UiAutocompleteComponent, MatButtonModule, MatTableModule, MatFormFieldModule, MatInputModule, MatSelectModule],
   templateUrl: './asset-management-page.component.html',
   styleUrl: './asset-management-page.component.scss',
 })
@@ -165,6 +171,9 @@ export class AssetManagementPageComponent {
     { id: 'usage-log', label: 'Usage Log' },
     { id: 'disposal', label: 'Disposal Request' }
   ] as const;
+  readonly inventoryDisplayedColumns: string[] = ['id', 'asset', 'type', 'acquisition', 'value', 'condition', 'assetStatus', 'status', 'actions'];
+  readonly usageDisplayedColumns: string[] = ['assetName', 'period', 'user', 'duration', 'purpose', 'actions'];
+  readonly disposalDisplayedColumns: string[] = ['requestId', 'assetName', 'disposalMethod', 'submittedDate', 'status', 'actions'];
 
   readonly activeTab = signal<(typeof this.tabs)[number]['id']>('inventory');
   readonly exportMenuOpen = signal(false);
@@ -173,6 +182,7 @@ export class AssetManagementPageComponent {
   readonly addModalVisible = signal(false);
   readonly editingAsset = signal<string | null>(null);
   assetForm: AssetForm = { ...EMPTY_FORM };
+  readonly inventorySearch = signal('');
 
   readonly showConditionModal = signal(false);
   conditionFormAssetId = '';
@@ -255,6 +265,25 @@ export class AssetManagementPageComponent {
     });
   });
 
+  readonly filteredInventoryAssets = computed(() => {
+    const q = this.inventorySearch().trim().toLowerCase();
+    if (!q) return this.assets();
+    return this.assets().filter(
+      (asset) =>
+        asset.id.toLowerCase().includes(q) ||
+        asset.name.toLowerCase().includes(q) ||
+        asset.type.toLowerCase().includes(q) ||
+        asset.serialNumber.toLowerCase().includes(q) ||
+        asset.acquisitionMethod.toLowerCase().includes(q) ||
+        asset.value.toLowerCase().includes(q) ||
+        asset.location.toLowerCase().includes(q) ||
+        asset.custodian.toLowerCase().includes(q) ||
+        asset.condition.toLowerCase().includes(q) ||
+        asset.assetStatus.toLowerCase().includes(q) ||
+        asset.status.toLowerCase().includes(q)
+    );
+  });
+
   readonly filteredDisposalRequests = computed(() => {
     const q = this.disposalSearch().trim().toLowerCase();
     if (!q) return this.disposalRequests();
@@ -268,6 +297,18 @@ export class AssetManagementPageComponent {
         row.justification.toLowerCase().includes(q)
     );
   });
+
+  onUsageSearchChange(value: string): void {
+    this.usageHistorySearch.set(value);
+  }
+
+  onDisposalSearchChange(value: string): void {
+    this.disposalSearch.set(value);
+  }
+
+  onInventorySearchChange(value: string): void {
+    this.inventorySearch.set(value);
+  }
 
   formatUsagePeriodRange(isoStart: string, isoEnd: string): string {
     const startRaw = isoStart.trim();

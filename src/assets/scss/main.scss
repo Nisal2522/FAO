@@ -8,4 +8,5 @@
 @use 'layout';
 @use 'pages';
 
+@import '@angular/cdk/overlay-prebuilt.css';
 @import 'leaflet/dist/leaflet.css';

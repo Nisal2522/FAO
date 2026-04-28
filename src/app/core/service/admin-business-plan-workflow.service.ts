@@ -1,4 +1,4 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { NotificationService } from '@/app/core/service/notification.service';
 
 export type PlanStatus =
@@ -162,6 +162,7 @@ const INITIAL_HISTORY: HistoryRow[] = [
 
 @Injectable({ providedIn: 'root' })
 export class AdminBusinessPlanWorkflowService {
+  private readonly notifications = inject(NotificationService);
   private readonly plansSubject = signal<Plan[]>(INITIAL_PLANS);
   private readonly historySubject = signal<HistoryRow[]>(INITIAL_HISTORY);
 
@@ -202,8 +203,6 @@ export class AdminBusinessPlanWorkflowService {
         return new Date(bLast).getTime() - new Date(aLast).getTime();
       });
   });
-
-  constructor(private readonly notifications: NotificationService) {}
 
   setSelectedPlan(planId: string | null): void {
     this.selectedPlanId.set(planId);

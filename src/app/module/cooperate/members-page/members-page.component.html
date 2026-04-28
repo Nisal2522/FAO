@@ -4,8 +4,8 @@
           <h1 class="text-[1.6rem] font-bold text-gray-900">Members</h1>
           <p class="mt-1 text-gray-600">Manage your cooperative's member database</p>
         </div>
-        <button type="button" (click)="addMember()" class="btn btn-sm btn-primary shadow-md">
-          <i class="bi bi-plus-lg"></i>
+        <button mat-flat-button type="button" (click)="addMember()" class="ui-btn ui-btn-sm ui-btn-primary shadow-md">
+          <span class="material-symbols-outlined">add</span>
           Add New Member
         </button>
       </div>
@@ -16,7 +16,7 @@
             <div class="mb-2 flex items-center justify-between">
               <p class="stat-card-title text-[10px] font-medium leading-tight text-white/70 sm:text-[11px]">Total Members</p>
               <div class="stat-card-icon flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white">
-                <i class="bi bi-activity text-blue-600"></i>
+                <span class="material-symbols-outlined text-blue-600">monitoring</span>
               </div>
             </div>
             <p class="stat-card-value text-xl font-bold tabular-nums sm:text-2xl">{{ totalMembers }}</p>
@@ -26,13 +26,13 @@
             <div class="mb-2 flex items-center justify-between">
               <p class="stat-card-title text-[10px] font-medium leading-tight text-white/70 sm:text-[11px]">New This Year</p>
               <div class="stat-card-icon flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white">
-                <i class="bi bi-person-plus text-emerald-500"></i>
+                <span class="material-symbols-outlined text-emerald-500">person_add</span>
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="stat-card-value text-xl font-bold tabular-nums sm:text-2xl">49</span>
               <span class="inline-flex items-center gap-0.5 rounded-md bg-emerald-400/20 px-1.5 py-0.5 text-[11px] font-bold tabular-nums text-emerald-100 ring-1 ring-emerald-300/30 sm:text-xs">
-                <i class="bi bi-graph-up-arrow"></i>
+                <span class="material-symbols-outlined">trending_up</span>
                 +12.3%
               </span>
             </div>
@@ -42,7 +42,7 @@
             <div class="mb-2 flex items-center justify-between">
               <p class="stat-card-title text-[10px] font-medium leading-tight text-white/70 sm:text-[11px]">Gender ratio</p>
               <div class="stat-card-icon flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white">
-                <i class="bi bi-people text-indigo-600"></i>
+                <span class="material-symbols-outlined text-indigo-600">groups</span>
               </div>
             </div>
             <ul class="space-y-0.5 text-[10px] leading-snug text-white/80 sm:text-[11px]">
@@ -56,7 +56,7 @@
             <div class="mb-2 flex items-center justify-between">
               <p class="stat-card-title text-[10px] font-medium leading-tight text-white/70 sm:text-[11px]">Total Land Area</p>
               <div class="stat-card-icon flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white">
-                <i class="bi bi-geo-alt text-emerald-600"></i>
+                <span class="material-symbols-outlined text-emerald-600">location_on</span>
               </div>
             </div>
             <p class="stat-card-value text-xl font-bold tabular-nums sm:text-2xl">{{ avgLandArea }} Ha</p>
@@ -67,22 +67,22 @@
       <div class="filter-toolbar rounded-xl border border-gray-200 bg-white p-3 shadow-sm">
         <div class="filter-toolbar-row flex flex-col gap-2.5 md:flex-row">
           <div class="filter-search-wrap relative flex-1">
-            <i class="bi bi-search filter-search-icon absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
-            <input
-              type="text"
-              [ngModel]="searchTerm()"
-              (ngModelChange)="onSearchChange($event)"
+            <app-ui-autocomplete
+              [value]="searchTerm()"
+              [options]="searchSuggestions()"
+              [showSuggestions]="false"
               placeholder="Search by name, national ID, gender, or crop type..."
-              class="filter-search-input w-full rounded-lg border border-gray-300 py-2 pl-10 pr-3.5 text-[13px] outline-none focus:border-transparent focus:ring-2 focus:ring-[#032EA1]"
+              ariaLabel="Search members"
+              (valueChange)="onSearchChange($event)"
             />
           </div>
           <div class="filter-actions flex gap-1.5">
-            <button type="button" class="btn btn-sm btn-outline-neutral">
-              <i class="bi bi-funnel"></i>
+            <button mat-stroked-button type="button" class="ui-btn ui-btn-sm ui-btn-outline-neutral">
+              <span class="material-symbols-outlined">filter_list</span>
               Filters
             </button>
-            <button type="button" class="btn btn-sm btn-primary">
-              <i class="bi bi-download"></i>
+            <button mat-flat-button type="button" class="ui-btn ui-btn-sm ui-btn-primary">
+              <span class="material-symbols-outlined">download</span>
               Export to Excel
             </button>
           </div>
@@ -90,107 +90,120 @@
       </div>
 
       <div class="w-full min-w-0 overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-[0_4px_24px_-4px_rgba(3,46,161,0.08),0_2px_8px_-2px_rgba(0,0,0,0.06)]">
-        <div class="w-full min-w-0 overflow-hidden">
-          <table class="w-full table-fixed border-collapse text-left">
-            <colgroup>
-              <col class="w-[9%]" />
-              <col class="w-[24%]" />
-              <col class="w-[10%]" />
-              <col class="w-[8%]" />
-              <col class="w-[13%]" />
-              <col class="w-[7%]" />
-              <col class="w-[13%]" />
-              <col class="w-[9%]" />
-              <col class="w-[7%]" />
-            </colgroup>
-            <thead>
-              <tr class="border-b border-[#032EA1]/15 bg-gradient-to-r from-[#032EA1]/[0.07] via-[#032EA1]/[0.04] to-transparent">
-                <th class="px-2 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#032EA1] sm:px-3 sm:text-[11px]">Member ID</th>
-                <th class="px-2 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#032EA1] sm:px-3 sm:text-[11px]">Full Name</th>
-                <th class="px-2 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#032EA1] sm:px-3 sm:text-[11px]">National ID</th>
-                <th class="px-2 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#032EA1] sm:px-3 sm:text-[11px]">Gender</th>
-                <th class="px-2 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#032EA1] sm:px-3 sm:text-[11px]">Village</th>
-                <th class="px-2 py-2.5 text-center text-[10px] font-bold uppercase tracking-wider text-[#032EA1] sm:px-3 sm:text-[11px]">Land</th>
-                <th class="px-2 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#032EA1] sm:px-3 sm:text-[11px]">Crops</th>
-                <th class="px-2 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#032EA1] sm:px-3 sm:text-[11px]">Status</th>
-                <th class="px-2 py-2.5 text-center text-[10px] font-bold uppercase tracking-wider text-[#032EA1] sm:px-3 sm:text-[11px]">Actions</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-100">
-              @for (member of pageSlice(); track member.id; let rowIdx = $index) {
-                <tr class="group transition-colors hover:bg-[#032EA1]/[0.04]" [class.bg-white]="rowIdx % 2 === 0" [class.bg-slate-50/60]="rowIdx % 2 !== 0">
-                  <td class="max-w-0 px-2 py-2 align-middle sm:px-3">
-                    <span class="inline-flex max-w-full truncate rounded-md border border-[#032EA1]/10 bg-[#032EA1]/8 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#032EA1] sm:px-2 sm:text-xs">
-                      {{ member.id }}
-                    </span>
-                  </td>
-                  <td class="max-w-0 px-2 py-2 align-middle sm:px-3">
-                    <div class="flex min-w-0 items-center gap-2">
-                      <img
-                        [src]="portrait(member)"
-                        [alt]="member.fullName"
-                        loading="lazy"
-                        decoding="async"
-                        referrerpolicy="no-referrer"
-                        class="h-8 w-8 shrink-0 rounded-full object-cover ring-2 ring-white ring-offset-1 ring-offset-white transition-shadow group-hover:ring-[#032EA1]/20 sm:h-9 sm:w-9"
-                      />
-                      <div class="min-w-0 flex-1">
-                        <p class="truncate text-xs font-semibold text-gray-900 sm:text-sm">{{ member.fullName }}</p>
-                        <p class="truncate text-[10px] tabular-nums text-gray-500 sm:text-xs">{{ member.phone }}</p>
-                      </div>
-                    </div>
-                  </td>
-                  <td class="max-w-0 px-2 py-2 align-middle sm:px-3">
-                    <span class="block truncate text-xs tabular-nums text-gray-600">{{ member.nationalId }}</span>
-                  </td>
-                  <td class="max-w-0 px-2 py-2 align-middle sm:px-3">
-                    <span class="block truncate text-xs font-medium text-gray-800">{{ member.gender }}</span>
-                  </td>
-                  <td class="max-w-0 px-2 py-2 align-middle sm:px-3">
-                    <span class="block truncate text-xs text-gray-700" [title]="member.village">{{ member.village }}</span>
-                  </td>
-                  <td class="max-w-0 px-2 py-2 text-center align-middle sm:px-3">
-                    <span class="block truncate text-xs font-medium tabular-nums text-gray-800">{{ member.landArea }} hectare</span>
-                  </td>
-                  <td class="max-w-0 px-2 py-2 align-middle sm:px-3">
-                    <span class="block truncate text-xs text-gray-700" [title]="member.crops.join(', ')">{{ member.crops.join(', ') }}</span>
-                  </td>
-                  <td class="max-w-0 px-2 py-2 align-middle sm:px-3">
-                    <span class="inline-flex max-w-full items-center gap-0.5 truncate rounded-full bg-emerald-500 px-1.5 py-0.5 text-[10px] font-semibold text-white shadow-sm sm:px-2 sm:text-xs">
-                      <i class="bi bi-check-circle-fill"></i>
-                      <span class="truncate">{{ member.status }}</span>
-                    </span>
-                  </td>
-                  <td class="max-w-0 px-2 py-2 align-middle sm:px-3">
-                    <div class="flex items-center justify-center gap-0.5">
-                      <button type="button" class="rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-[#032EA1]/10 hover:text-[#032EA1]" aria-label="View member">
-                        <i class="bi bi-eye"></i>
-                      </button>
-                      <button
-                        type="button"
-                        (click)="editMember(member)"
-                        class="rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-[#032EA1]/10 hover:text-[#032EA1]"
-                        aria-label="Edit member"
-                      >
-                        <i class="bi bi-pencil"></i>
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              }
-            </tbody>
+        <div class="w-full min-w-0 overflow-x-auto pb-1">
+          <table mat-table [dataSource]="pageSlice()" class="min-w-[1160px] w-full table-auto border-collapse text-left" matSort matSortDisableClear (matSortChange)="onSortChange($event)">
+            <ng-container matColumnDef="id">
+              <th mat-header-cell *matHeaderCellDef class="px-2 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#032EA1] sm:px-3 sm:text-[11px]" mat-sort-header="id">Member ID</th>
+              <td mat-cell *matCellDef="let member" class="px-2 py-2 align-middle sm:px-3">
+                <span class="inline-flex rounded-md border border-[#032EA1]/10 bg-[#032EA1]/8 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#032EA1] sm:px-2 sm:text-xs">
+                  {{ member.id }}
+                </span>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="fullName">
+              <th mat-header-cell *matHeaderCellDef class="px-2 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#032EA1] sm:px-3 sm:text-[11px]" mat-sort-header="fullName">Full Name</th>
+              <td mat-cell *matCellDef="let member" class="px-2 py-2 align-middle sm:px-3">
+                <div class="flex items-center gap-2">
+                  <img
+                    [src]="portrait(member)"
+                    [alt]="member.fullName"
+                    loading="lazy"
+                    decoding="async"
+                    referrerpolicy="no-referrer"
+                    class="h-8 w-8 shrink-0 rounded-full object-cover ring-2 ring-white ring-offset-1 ring-offset-white transition-shadow group-hover:ring-[#032EA1]/20 sm:h-9 sm:w-9"
+                  />
+                  <div class="flex-1">
+                    <p class="text-xs font-semibold text-gray-900 sm:text-sm">{{ member.fullName }}</p>
+                    <p class="text-[10px] tabular-nums text-gray-500 sm:text-xs">{{ member.phone }}</p>
+                  </div>
+                </div>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="nationalId">
+              <th mat-header-cell *matHeaderCellDef class="px-2 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#032EA1] sm:px-3 sm:text-[11px]" mat-sort-header="nationalId">National ID</th>
+              <td mat-cell *matCellDef="let member" class="px-2 py-2 align-middle sm:px-3">
+                <span class="block text-xs tabular-nums text-gray-600">{{ member.nationalId }}</span>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="gender">
+              <th mat-header-cell *matHeaderCellDef class="px-2 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#032EA1] sm:px-3 sm:text-[11px]" mat-sort-header="gender">Gender</th>
+              <td mat-cell *matCellDef="let member" class="px-2 py-2 align-middle sm:px-3">
+                <span class="block text-xs font-medium text-gray-800">{{ member.gender }}</span>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="village">
+              <th mat-header-cell *matHeaderCellDef class="px-2 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#032EA1] sm:px-3 sm:text-[11px]" mat-sort-header="village">Village</th>
+              <td mat-cell *matCellDef="let member" class="px-2 py-2 align-middle sm:px-3">
+                <span class="block text-xs text-gray-700" [title]="member.village">{{ member.village }}</span>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="landArea">
+              <th mat-header-cell *matHeaderCellDef class="px-2 py-2.5 text-center text-[10px] font-bold uppercase tracking-wider text-[#032EA1] sm:px-3 sm:text-[11px]" mat-sort-header="landArea">Land</th>
+              <td mat-cell *matCellDef="let member" class="px-2 py-2 text-center align-middle sm:px-3">
+                <span class="block text-xs font-medium tabular-nums text-gray-800">{{ member.landArea }} hectare</span>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="crops">
+              <th mat-header-cell *matHeaderCellDef class="px-2 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#032EA1] sm:px-3 sm:text-[11px]">Crops</th>
+              <td mat-cell *matCellDef="let member" class="px-2 py-2 align-middle sm:px-3">
+                <span class="block text-xs text-gray-700" [title]="member.crops.join(', ')">{{ member.crops.join(', ') }}</span>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="status">
+              <th mat-header-cell *matHeaderCellDef class="px-2 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#032EA1] sm:px-3 sm:text-[11px]" mat-sort-header="status">Status</th>
+              <td mat-cell *matCellDef="let member" class="px-2 py-2 align-middle sm:px-3">
+                <span class="inline-flex items-center gap-0.5 rounded-full bg-emerald-500 px-1.5 py-0.5 text-[10px] font-semibold text-white shadow-sm sm:px-2 sm:text-xs">
+                  <span class="material-symbols-outlined">check_circle</span>
+                  <span>{{ member.status }}</span>
+                </span>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef class="px-2 py-2.5 text-center text-[10px] font-bold uppercase tracking-wider text-[#032EA1] sm:px-3 sm:text-[11px]">Actions</th>
+              <td mat-cell *matCellDef="let member" class="px-2 py-2 align-middle sm:px-3">
+                <div class="flex items-center justify-center gap-0.5">
+                  <button type="button" class="rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-[#032EA1]/10 hover:text-[#032EA1]" aria-label="View member">
+                    <span class="material-symbols-outlined">visibility</span>
+                  </button>
+                  <button
+                    type="button"
+                    (click)="editMember(member)"
+                    class="rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-[#032EA1]/10 hover:text-[#032EA1]"
+                    aria-label="Edit member"
+                  >
+                    <span class="material-symbols-outlined">edit</span>
+                  </button>
+                </div>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns" class="border-b border-[#032EA1]/15 bg-gradient-to-r from-[#032EA1]/[0.07] via-[#032EA1]/[0.04] to-transparent"></tr>
+            <tr mat-row *matRowDef="let member; columns: displayedColumns; let rowIdx = index" class="group transition-colors hover:bg-[#032EA1]/[0.04]" [class.bg-white]="rowIdx % 2 === 0" [class.bg-slate-50/60]="rowIdx % 2 !== 0"></tr>
           </table>
         </div>
 
         <div class="flex flex-col gap-3 border-t border-gray-200 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
           <p class="text-sm text-gray-600">
             Showing <span class="font-medium">{{ startIndex() }}</span> to <span class="font-medium">{{ endIndex() }}</span> of
-            <span class="font-medium">{{ filteredMembers().length }}</span> members
+            <span class="font-medium">{{ sortedMembers().length }}</span> members
           </p>
-          <div class="flex gap-2">
-            <button type="button" [disabled]="page() <= 1" (click)="previousPage()" class="btn btn-sm btn-outline-neutral">Previous</button>
-            <button type="button" [disabled]="page() >= totalPages()" (click)="nextPage()" class="btn btn-sm btn-primary">Next</button>
-          </div>
+          <mat-paginator
+            [length]="sortedMembers().length"
+            [pageSize]="pageSize()"
+            [pageIndex]="page()"
+            [pageSizeOptions]="readonlyPageSizeOptions"
+            [showFirstLastButtons]="true"
+            (page)="onPageChange($event)"
+            aria-label="Members pagination"
+          />
         </div>
       </div>
     </div>

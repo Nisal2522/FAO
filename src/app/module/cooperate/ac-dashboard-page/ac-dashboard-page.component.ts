@@ -1,7 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { MatButtonModule } from '@angular/material/button';
 import { FormsModule } from '@angular/forms';
+import { UiAutocompleteComponent } from '@/app/common-component/ui-autocomplete/ui-autocomplete.component';
 import { NotificationService } from '@/app/core/service/notification.service';
 import { CooperativeWorkflowsService } from '@/app/core/service/cooperative-workflows.service';
 import { CooperativeLocationMapComponent } from '@/app/module/cooperate/cooperative-location-map/cooperative-location-map.component';
@@ -54,7 +56,7 @@ const FARMER_AREA_DATA = [
 @Component({
   selector: 'app-ac-dashboard-page',
   standalone: true,
-  imports: [CommonModule, FormsModule, CooperativeLocationMapComponent, DashboardMetricCardsComponent],
+  imports: [CommonModule, FormsModule, CooperativeLocationMapComponent, DashboardMetricCardsComponent, UiAutocompleteComponent, MatButtonModule],
   templateUrl: './ac-dashboard-page.component.html',
   styleUrl: './ac-dashboard-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -102,7 +104,7 @@ export class AcDashboardPageComponent {
       label: 'Materials Received',
       value: '47',
       note: '+5 this month',
-      icon: 'bi-book',
+      icon: 'menu_book',
       iconClass: 'text-blue-600',
       cardClass: 'bg-blue-50 border-blue-200'
     },
@@ -110,7 +112,7 @@ export class AcDashboardPageComponent {
       label: 'Activity Completion',
       value: '89%',
       note: 'Above target (75%)',
-      icon: 'bi-check-circle',
+      icon: 'check_circle',
       iconClass: 'text-purple-600',
       cardClass: 'bg-purple-50 border-purple-200'
     },
@@ -118,7 +120,7 @@ export class AcDashboardPageComponent {
       label: 'Training Participation',
       value: '342',
       note: 'Members participated',
-      icon: 'bi-people',
+      icon: 'groups',
       iconClass: 'text-emerald-600',
       cardClass: 'bg-emerald-50 border-emerald-200'
     }
@@ -154,12 +156,12 @@ export class AcDashboardPageComponent {
   });
 
   readonly membershipCards = computed<DashboardMetricCard[]>(() => [
-    { label: 'Active members', icon: 'bi-people-fill', value: '447' },
-    { label: 'Male Members', icon: 'bi-person-check-fill', value: '258', subtext: '57.7%' },
-    { label: 'Female Members', icon: 'bi-heart-fill', value: '186', subtext: '41.6%' },
-    { label: 'New this year', icon: 'bi-graph-up-arrow', value: '49', badge: '+12.3%' },
-    { label: 'Dropout rate', icon: 'bi-person-x-fill', value: '3.2%' },
-    { label: 'Business plans approved', icon: 'bi-check-circle-fill', value: '1' }
+    { label: 'Active members', icon: 'groups', value: '447' },
+    { label: 'Male Members', icon: 'how_to_reg', value: '258', subtext: '57.7%' },
+    { label: 'Female Members', icon: 'favorite', value: '186', subtext: '41.6%' },
+    { label: 'New this year', icon: 'trending_up', value: '49', badge: '+12.3%' },
+    { label: 'Dropout rate', icon: 'person_remove', value: '3.2%' },
+    { label: 'Business plans approved', icon: 'check_circle', value: '1' }
   ]);
 
   readonly topCoverageAreas = computed(() =>
@@ -194,6 +196,10 @@ export class AcDashboardPageComponent {
 
   closeRegistration(): void {
     this.registrationTrainingId.set(null);
+  }
+
+  onMemberSearchChange(value: string): void {
+    this.memberSearch.set(value);
   }
 
   addMemberToTraining(memberId: string): void {

@@ -1,7 +1,7 @@
 @use '../tools/functions' as fn;
 @use '../tools/mixins';
 
-.btn {
+.ui-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -12,57 +12,57 @@
   @include mixins.focus-ring;
 }
 
-.btn-sm {
+.ui-btn-sm {
   min-height: fn.space(10);
   padding: 0 fn.space(4);
   font-size: fn.font-size('sm');
   line-height: 1.1;
 }
 
-.btn-primary {
+.ui-btn-primary {
   border: 1px solid fn.theme('primary');
   background: fn.theme('primary');
-  color: #fff;
+  color: fn.theme('surface');
 }
 
-.btn-primary:hover {
+.ui-btn-primary:hover {
   background: fn.theme('primary-hover');
   border-color: fn.theme('primary-hover');
 }
 
-.btn-outline-primary {
+.ui-btn-outline-primary {
   border: 1px solid color-mix(in srgb, fn.theme('secondary') 30%, transparent);
-  background: #fff;
+  background: fn.theme('surface');
   color: fn.theme('secondary');
 }
 
-.btn-outline-primary:hover {
+.ui-btn-outline-primary:hover {
   background: fn.theme('secondary');
-  color: #fff;
+  color: fn.theme('surface');
 }
 
-.btn-outline-neutral {
+.ui-btn-outline-neutral {
   border: 1px solid fn.theme('border');
-  background: #fff;
+  background: fn.theme('surface');
   color: fn.theme('text-muted');
 }
 
-.btn-outline-neutral:hover {
+.ui-btn-outline-neutral:hover {
   background: fn.theme('surface-muted');
 }
 
-.btn-ghost-danger {
+.ui-btn-ghost-danger {
   border: 1px solid transparent;
   background: transparent;
   color: fn.theme('danger');
 }
 
-.btn-ghost-danger:hover {
+.ui-btn-ghost-danger:hover {
   background: color-mix(in srgb, fn.theme('danger') 8%, white);
   color: fn.theme('danger');
 }
 
-.btn:disabled {
+.ui-btn:disabled {
   opacity: 0.35;
   cursor: not-allowed;
 }

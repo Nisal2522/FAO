@@ -12,3 +12,51 @@
 .u-text-primary {
   color: fn.theme('primary');
 }
+
+.type-h1 {
+  font-size: fn.font-size(2xl);
+  font-weight: fn.font-weight('bold');
+  line-height: 1.3;
+}
+
+.type-h2 {
+  font-size: fn.font-size('xl');
+  font-weight: fn.font-weight('semibold');
+  line-height: 1.35;
+}
+
+.type-h3 {
+  font-size: fn.font-size('lg');
+  font-weight: fn.font-weight('semibold');
+  line-height: 1.4;
+}
+
+.type-h4 {
+  font-size: fn.font-size('base');
+  font-weight: fn.font-weight('medium');
+  line-height: 1.45;
+}
+
+.type-body-1 {
+  font-size: fn.font-size('base');
+  font-weight: fn.font-weight('normal');
+  line-height: 1.5;
+}
+
+.type-body-2 {
+  font-size: fn.font-size('md');
+  font-weight: fn.font-weight('normal');
+  line-height: 1.5;
+}
+
+.type-caption {
+  font-size: fn.font-size('xs');
+  font-weight: fn.font-weight('normal');
+  line-height: 1.4;
+}
+
+.type-label {
+  font-size: fn.font-size('sm');
+  font-weight: fn.font-weight('medium');
+  line-height: 1.4;
+}

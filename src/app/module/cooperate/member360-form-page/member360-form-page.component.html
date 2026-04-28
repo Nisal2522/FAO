@@ -90,38 +90,38 @@
                   </div>
                 </div>
 
-                <div class="flex-1 space-y-4">
+                <form [formGroup]="profileForm" class="flex-1 space-y-4">
                   <div class="rounded-xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-4 shadow-sm">
                     <p class="mb-3 text-sm font-semibold text-slate-800">Identity & Contacts</p>
                     <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
                       <div>
                         <label class="mb-1 block text-xs font-medium text-slate-600">Name w/ initial <span class="text-red-500">*</span></label>
                         <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full compact-field">
-                          <input matInput [(ngModel)]="formData.nameWithInitial" type="text" placeholder="Enter name with initials" />
+                          <input matInput formControlName="nameWithInitial" type="text" placeholder="Enter name with initials" />
                         </mat-form-field>
                       </div>
                       <div>
                         <label class="mb-1 block text-xs font-medium text-slate-600">Full Name <span class="text-red-500">*</span></label>
                         <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full compact-field">
-                          <input matInput [(ngModel)]="formData.fullName" type="text" placeholder="Enter full name" />
+                          <input matInput formControlName="fullName" type="text" placeholder="Enter full name" />
                         </mat-form-field>
                       </div>
                       <div>
                         <label class="mb-1 block text-xs font-medium text-slate-600">Phone No</label>
                         <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full compact-field">
-                          <input matInput [(ngModel)]="formData.mobilePhone" type="tel" placeholder="Enter mobile phone" />
+                          <input matInput formControlName="mobilePhone" type="tel" placeholder="Enter mobile phone" />
                         </mat-form-field>
                       </div>
                       <div>
                         <label class="mb-1 block text-xs font-medium text-slate-600">NIC/PP No</label>
                         <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full compact-field">
-                          <input matInput [(ngModel)]="formData.nicPpNo" type="text" placeholder="Enter NIC/PP number" />
+                          <input matInput formControlName="nicPpNo" type="text" placeholder="Enter NIC/PP number" />
                         </mat-form-field>
                       </div>
                       <div>
                         <label class="mb-1 block text-xs font-medium text-slate-600">Gender</label>
                         <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full compact-field">
-                          <mat-select [(ngModel)]="formData.gender" placeholder="Select Gender">
+                          <mat-select formControlName="gender" placeholder="Select Gender">
                             <mat-option value="male">Male</mat-option>
                             <mat-option value="female">Female</mat-option>
                             <mat-option value="other">Other</mat-option>
@@ -137,13 +137,13 @@
                       <div>
                         <label class="mb-1 block text-xs font-medium text-slate-600">Address <span class="text-red-500">*</span></label>
                         <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full compact-field">
-                          <input matInput [(ngModel)]="formData.address" type="text" placeholder="Enter address" />
+                          <input matInput formControlName="address" type="text" placeholder="Enter address" />
                         </mat-form-field>
                       </div>
                       <div>
                         <label class="mb-1 block text-xs font-medium text-slate-600">City</label>
                         <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full compact-field">
-                          <input matInput [(ngModel)]="formData.city" type="text" placeholder="Enter city" />
+                          <input matInput formControlName="city" type="text" placeholder="Enter city" />
                         </mat-form-field>
                       </div>
                       <div>
@@ -155,12 +155,12 @@
                       <div>
                         <label class="mb-1 block text-xs font-medium text-slate-600">Region</label>
                         <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full compact-field">
-                          <input matInput [(ngModel)]="formData.region" type="text" placeholder="Enter region" />
+                          <input matInput formControlName="region" type="text" placeholder="Enter region" />
                         </mat-form-field>
                       </div>
                     </div>
                   </div>
-                </div>
+                </form>
               </div>
             </div>
           }
@@ -341,23 +341,23 @@
         <div class="fixed inset-0 z-[1200] bg-black/40 transition-opacity duration-200" [class.opacity-100]="landPanelVisible()" [class.opacity-0]="!landPanelVisible()" (click)="closeLandPanel()"></div>
         <div class="fixed inset-y-0 right-0 z-[1210] flex w-full max-w-md flex-col border-l border-gray-200 bg-gray-50 shadow-2xl transition-transform duration-200 ease-in-out" [class.translate-x-0]="landPanelVisible()" [class.translate-x-full]="!landPanelVisible()">
           <div class="shrink-0 border-b border-white/10 u-bg-primary-gradient px-5 py-3"><div class="flex items-center justify-between"><h4 class="text-sm font-semibold text-white">{{ landEditRow() !== null ? 'Edit Land Record' : 'New Land Record' }}</h4><button type="button" (click)="closeLandPanel()" class="rounded-lg p-1.5 text-white/90 hover:bg-white/15"><span class="material-symbols-outlined">close</span></button></div></div>
-          <div class="min-h-0 flex-1 space-y-3 overflow-y-auto px-5 py-4">
+          <form [formGroup]="landForm" class="min-h-0 flex-1 space-y-3 overflow-y-auto px-5 py-4">
             <div>
               <label class="mb-1 block text-xs font-medium text-gray-600">Land Name <span class="text-red-500">*</span></label>
               <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full compact-field">
-                <input matInput [(ngModel)]="landForm.name" type="text" placeholder="e.g., North Rice Field" />
+                <input matInput formControlName="name" type="text" placeholder="e.g., North Rice Field" />
               </mat-form-field>
             </div>
             <div>
               <label class="mb-1 block text-xs font-medium text-gray-600">Land Extend (Ha) <span class="text-red-500">*</span></label>
               <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full compact-field">
-                <input matInput [(ngModel)]="landForm.extend" type="number" step="0.01" placeholder="0.00" />
+                <input matInput formControlName="extend" type="number" step="0.01" placeholder="0.00" />
               </mat-form-field>
             </div>
             <div>
               <label class="mb-1 block text-xs font-medium text-gray-600">Status <span class="text-red-500">*</span></label>
               <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full compact-field">
-                <mat-select [(ngModel)]="landForm.status" placeholder="Select Status">
+                <mat-select formControlName="status" placeholder="Select Status">
                   <mat-option value="Active">Active</mat-option>
                   <mat-option value="Inactive">Inactive</mat-option>
                 </mat-select>
@@ -366,14 +366,14 @@
             <div>
               <label class="mb-1 block text-xs font-medium text-gray-600">Certifications</label>
               <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full compact-field">
-                <mat-select [(ngModel)]="landForm.certifications" placeholder="Select certifications" multiple>
+                <mat-select formControlName="certifications" placeholder="Select certifications" multiple>
                   @for (cert of certOptions; track cert) {
                     <mat-option [value]="cert">{{ cert }}</mat-option>
                   }
                 </mat-select>
               </mat-form-field>
             </div>
-          </div>
+          </form>
           <div class="flex shrink-0 justify-end gap-2 border-t border-gray-200 bg-white px-5 py-3"><button mat-stroked-button type="button" (click)="closeLandPanel()" class="ui-btn ui-btn-sm ui-btn-outline-neutral">Cancel</button><button mat-flat-button type="button" (click)="saveLand()" class="ui-btn ui-btn-sm ui-btn-primary">{{ landEditRow() !== null ? 'Update' : 'Add Land' }}</button></div>
         </div>
       }
@@ -382,11 +382,11 @@
         <div class="fixed inset-0 z-[1200] bg-black/40 transition-opacity duration-200" [class.opacity-100]="cropPanelVisible()" [class.opacity-0]="!cropPanelVisible()" (click)="closeCropPanel()"></div>
         <div class="fixed inset-y-0 right-0 z-[1210] flex w-full max-w-md flex-col border-l border-gray-200 bg-gray-50 shadow-2xl transition-transform duration-200 ease-in-out" [class.translate-x-0]="cropPanelVisible()" [class.translate-x-full]="!cropPanelVisible()">
           <div class="shrink-0 border-b border-white/10 u-bg-primary-gradient px-5 py-3"><div class="flex items-center justify-between"><h4 class="text-sm font-semibold text-white">{{ cropEditRow() !== null ? 'Edit Crop Record' : 'New Crop Record' }}</h4><button type="button" (click)="closeCropPanel()" class="rounded-lg p-1.5 text-white/90 hover:bg-white/15"><span class="material-symbols-outlined">close</span></button></div></div>
-          <div class="min-h-0 flex-1 space-y-3 overflow-y-auto px-5 py-4">
+          <form [formGroup]="cropForm" class="min-h-0 flex-1 space-y-3 overflow-y-auto px-5 py-4">
             <div>
               <label class="mb-1 block text-xs font-medium text-gray-600">Land Name <span class="text-red-500">*</span></label>
               <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full compact-field">
-                <mat-select [(ngModel)]="cropForm.landName" placeholder="Select Land">
+                <mat-select formControlName="landName" placeholder="Select Land">
                   @for (l of landRows(); track l.name) {
                     <mat-option [value]="l.name">{{ l.name }}</mat-option>
                   }
@@ -396,7 +396,7 @@
             <div>
               <label class="mb-1 block text-xs font-medium text-gray-600">Crop Name <span class="text-red-500">*</span></label>
               <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full compact-field">
-                <mat-select [(ngModel)]="cropForm.cropName" placeholder="Select Crop">
+                <mat-select formControlName="cropName" placeholder="Select Crop">
                   @for (c of cropOptions; track c) {
                     <mat-option [value]="c">{{ c }}</mat-option>
                   }
@@ -406,16 +406,16 @@
             <div>
               <label class="mb-1 block text-xs font-medium text-gray-600">Expected Yield Per Year <span class="text-red-500">*</span></label>
               <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full compact-field">
-                <input matInput [(ngModel)]="cropForm.yield" type="text" placeholder="e.g., 3.5 tons/ha" />
+                <input matInput formControlName="yield" type="text" placeholder="e.g., 3.5 tons/ha" />
               </mat-form-field>
             </div>
             <div>
               <label class="mb-1 block text-xs font-medium text-gray-600">Number of Plants/area</label>
               <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full compact-field">
-                <input matInput [(ngModel)]="cropForm.plants" type="text" placeholder="e.g., 1000 plants or 500 kg/ha" />
+                <input matInput formControlName="plants" type="text" placeholder="e.g., 1000 plants or 500 kg/ha" />
               </mat-form-field>
             </div>
-          </div>
+          </form>
           <div class="flex shrink-0 justify-end gap-2 border-t border-gray-200 bg-white px-5 py-3"><button mat-stroked-button type="button" (click)="closeCropPanel()" class="ui-btn ui-btn-sm ui-btn-outline-neutral">Cancel</button><button mat-flat-button type="button" (click)="saveCrop()" class="ui-btn ui-btn-sm ui-btn-primary">{{ cropEditRow() !== null ? 'Update' : 'Add Crop' }}</button></div>
         </div>
       }
@@ -424,25 +424,25 @@
         <div class="fixed inset-0 z-[1200] bg-black/40 transition-opacity duration-200" [class.opacity-100]="docPanelVisible()" [class.opacity-0]="!docPanelVisible()" (click)="closeDocPanel()"></div>
         <div class="fixed inset-y-0 right-0 z-[1210] flex w-full max-w-md flex-col border-l border-gray-200 bg-gray-50 shadow-2xl transition-transform duration-200 ease-in-out" [class.translate-x-0]="docPanelVisible()" [class.translate-x-full]="!docPanelVisible()">
           <div class="shrink-0 border-b border-white/10 u-bg-primary-gradient px-5 py-3"><div class="flex items-center justify-between"><h4 class="text-sm font-semibold text-white">{{ docEditRow() !== null ? 'Edit Document' : 'New Document' }}</h4><button type="button" (click)="closeDocPanel()" class="rounded-lg p-1.5 text-white/90 hover:bg-white/15"><span class="material-symbols-outlined">close</span></button></div></div>
-          <div class="min-h-0 flex-1 space-y-3 overflow-y-auto px-5 py-4">
+          <form [formGroup]="docForm" class="min-h-0 flex-1 space-y-3 overflow-y-auto px-5 py-4">
             <div>
               <label class="mb-1 block text-xs font-medium text-gray-600">Document Name <span class="text-red-500">*</span></label>
               <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full compact-field">
-                <input matInput [(ngModel)]="docForm.docName" type="text" placeholder="e.g., Land Certificate" />
+                <input matInput formControlName="docName" type="text" placeholder="e.g., Land Certificate" />
               </mat-form-field>
             </div>
             <div>
               <label class="mb-1 block text-xs font-medium text-gray-600">Land Name</label>
               <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full compact-field">
-                <mat-select [(ngModel)]="docForm.landName" placeholder="Select Land">
+                <mat-select formControlName="landName" placeholder="Select Land">
                   @for (l of landRows(); track l.name) {
                     <mat-option [value]="l.name">{{ l.name }}</mat-option>
                   }
                 </mat-select>
               </mat-form-field>
             </div>
-            <div><label class="mb-2 block text-xs font-medium text-gray-600">File</label><label class="block cursor-pointer"><input type="file" class="sr-only" (change)="onDocFileChange($event)" /><div class="rounded-lg border border-dashed border-slate-300 bg-white px-4 py-5 text-center transition-colors u-hover-border-primary-soft"><span class="material-symbols-outlined icon-lg mb-1.5 text-gray-400">upload</span>@if (docForm.fileName) { <p class="text-sm font-medium u-text-primary">{{ docForm.fileName }}</p> } @else { <p class="text-sm text-gray-600">Drag & drop or click to select</p><p class="mt-0.5 text-xs text-gray-400">PDF, DOC, DOCX, JPG, PNG (Max 10MB)</p> }</div></label></div>
-          </div>
+            <div><label class="mb-2 block text-xs font-medium text-gray-600">File</label><label class="block cursor-pointer"><input type="file" class="sr-only" (change)="onDocFileChange($event)" /><div class="rounded-lg border border-dashed border-slate-300 bg-white px-4 py-5 text-center transition-colors u-hover-border-primary-soft"><span class="material-symbols-outlined icon-lg mb-1.5 text-gray-400">upload</span>@if (docForm.controls.fileName.value) { <p class="text-sm font-medium u-text-primary">{{ docForm.controls.fileName.value }}</p> } @else { <p class="text-sm text-gray-600">Drag & drop or click to select</p><p class="mt-0.5 text-xs text-gray-400">PDF, DOC, DOCX, JPG, PNG (Max 10MB)</p> }</div></label></div>
+          </form>
           <div class="flex shrink-0 justify-end gap-2 border-t border-gray-200 bg-white px-5 py-3"><button mat-stroked-button type="button" (click)="closeDocPanel()" class="ui-btn ui-btn-sm ui-btn-outline-neutral">Cancel</button><button mat-flat-button type="button" (click)="saveDoc()" class="ui-btn ui-btn-sm ui-btn-primary">{{ docEditRow() !== null ? 'Update' : 'Add Document' }}</button></div>
         </div>
       }

@@ -1,7 +1,7 @@
 import { CommonModule, NgOptimizedImage } from '@angular/common';
-import { Component, ElementRef, ViewChild, computed, signal } from '@angular/core';
+import { Component, ElementRef, ViewChild, computed, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { FormsModule } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
@@ -32,7 +32,7 @@ function formatDossierFileSize(bytes: number): string {
   standalone: true,
   imports: [
     CommonModule,
-    FormsModule,
+    ReactiveFormsModule,
     CooperativeLocationMapComponent,
     MatButtonModule,
     MatFormFieldModule,
@@ -47,6 +47,7 @@ function formatDossierFileSize(bytes: number): string {
   styleUrl: './ac-profile-page.component.scss',
 })
 export class AcProfilePageComponent {
+  private readonly fb = inject(FormBuilder);
   @ViewChild('dossierFileInput')
   private readonly dossierFileInput?: ElementRef<HTMLInputElement>;
 
@@ -66,16 +67,16 @@ export class AcProfilePageComponent {
     { id: 'd2', name: 'Meeting Minutes - 2026', uploadDate: 'Feb 2, 2026', fileSize: '1.1 MB' }
   ]);
 
-  readonly profile = signal({
-    address: 'Kampong Thom',
-    city: 'Baray Commune',
-    zip: '06401',
-    region: 'Cambodia',
-    establishmentDate: '2015-06-15',
-    legalStatus: 'registered',
-    contactName: 'Sok Pisey',
-    contactNumber: '+855 12 345 678',
-    email: 'baray.coop@example.com'
+  readonly profileForm = this.fb.nonNullable.group({
+    address: ['Kampong Thom'],
+    city: ['Baray Commune'],
+    zip: ['06401'],
+    region: ['Cambodia'],
+    establishmentDate: ['2015-06-15'],
+    legalStatus: ['registered'],
+    contactName: ['Sok Pisey'],
+    contactNumber: ['+855 12 345 678'],
+    email: ['baray.coop@example.com']
   });
   readonly legalStatusLabel = computed(() => {
     const labels: Record<string, string> = {
@@ -83,13 +84,16 @@ export class AcProfilePageComponent {
       pending: 'Pending Registration',
       renewal: 'Under Renewal'
     };
-    return labels[this.profile().legalStatus] ?? this.profile().legalStatus;
+    const status = this.profileForm.controls.legalStatus.value;
+    return labels[status] ?? status;
   });
   readonly activeTabIndex = computed(() =>
     this.tabs.findIndex((tab) => tab.id === this.activeTab())
   );
 
-  dossierDocName = '';
+  readonly dossierForm = this.fb.nonNullable.group({
+    docName: ['']
+  });
   selectedFile: File | null = null;
   readonly cooperativeLogoUrl = 'cooperative-logo.svg';
 
@@ -107,7 +111,7 @@ export class AcProfilePageComponent {
   }
 
   openDossierDrawer(): void {
-    this.dossierDocName = '';
+    this.dossierForm.reset({ docName: '' });
     this.selectedFile = null;
     this.dossierDrawerOpen.set(true);
     requestAnimationFrame(() => this.dossierDrawerVisible.set(true));
@@ -122,7 +126,7 @@ export class AcProfilePageComponent {
 
     this.drawerCloseTimer = setTimeout(() => {
       this.dossierDrawerOpen.set(false);
-      this.dossierDocName = '';
+      this.dossierForm.reset({ docName: '' });
       this.selectedFile = null;
       if (this.dossierFileInput?.nativeElement) {
         this.dossierFileInput.nativeElement.value = '';
@@ -161,11 +165,11 @@ export class AcProfilePageComponent {
   }
 
   isDossierSubmitDisabled(): boolean {
-    return !this.dossierDocName.trim() || !this.selectedFile || this.selectedFile.size > 10 * 1024 * 1024;
+    return !this.dossierForm.controls.docName.value.trim() || !this.selectedFile || this.selectedFile.size > 10 * 1024 * 1024;
   }
 
   submitDossierDocument(): void {
-    const name = this.dossierDocName.trim();
+    const name = this.dossierForm.controls.docName.value.trim();
     const file = this.selectedFile;
     if (!name || !file) return;
 

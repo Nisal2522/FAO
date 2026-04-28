@@ -99,7 +99,7 @@
             </button>
           </div>
 
-          <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <form [formGroup]="profileForm" class="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div class="md:col-span-2">
               <div class="grid grid-cols-1 gap-3 md:grid-cols-4">
                 <div>
@@ -108,8 +108,7 @@
                     <input
                       matInput
                       type="text"
-                      [ngModel]="profile().address"
-                      (ngModelChange)="profile.update((p) => ({ ...p, address: $event }))"
+                      formControlName="address"
                       [readonly]="!isEditing()"
                       placeholder="Address"
                     />
@@ -121,8 +120,7 @@
                     <input
                       matInput
                       type="text"
-                      [ngModel]="profile().city"
-                      (ngModelChange)="profile.update((p) => ({ ...p, city: $event }))"
+                      formControlName="city"
                       [readonly]="!isEditing()"
                       placeholder="City"
                     />
@@ -134,8 +132,7 @@
                     <input
                       matInput
                       type="text"
-                      [ngModel]="profile().zip"
-                      (ngModelChange)="profile.update((p) => ({ ...p, zip: $event }))"
+                      formControlName="zip"
                       [readonly]="!isEditing()"
                       placeholder="Zip"
                     />
@@ -147,8 +144,7 @@
                     <input
                       matInput
                       type="text"
-                      [ngModel]="profile().region"
-                      (ngModelChange)="profile.update((p) => ({ ...p, region: $event }))"
+                      formControlName="region"
                       [readonly]="!isEditing()"
                       placeholder="Region"
                     />
@@ -163,8 +159,7 @@
                 <input
                   matInput
                   type="date"
-                  [ngModel]="profile().establishmentDate"
-                  (ngModelChange)="profile.update((p) => ({ ...p, establishmentDate: $event }))"
+                  formControlName="establishmentDate"
                   [readonly]="!isEditing()"
                 />
               </mat-form-field>
@@ -175,8 +170,7 @@
               <mat-form-field appearance="outline" class="w-full compact-field" [class.readonly-field]="!isEditing()">
                 @if (isEditing()) {
                   <mat-select
-                    [ngModel]="profile().legalStatus"
-                    (ngModelChange)="profile.update((p) => ({ ...p, legalStatus: $event }))"
+                    formControlName="legalStatus"
                     placeholder="Select Legal Status"
                   >
                     <mat-option value="registered">Registered</mat-option>
@@ -195,8 +189,7 @@
                 <input
                   matInput
                   type="text"
-                  [ngModel]="profile().contactName"
-                  (ngModelChange)="profile.update((p) => ({ ...p, contactName: $event }))"
+                  formControlName="contactName"
                   [readonly]="!isEditing()"
                   placeholder="Primary Contact Name"
                 />
@@ -209,8 +202,7 @@
                 <input
                   matInput
                   type="tel"
-                  [ngModel]="profile().contactNumber"
-                  (ngModelChange)="profile.update((p) => ({ ...p, contactNumber: $event }))"
+                  formControlName="contactNumber"
                   [readonly]="!isEditing()"
                   placeholder="Contact Number"
                 />
@@ -223,8 +215,7 @@
                 <input
                   matInput
                   type="email"
-                  [ngModel]="profile().email"
-                  (ngModelChange)="profile.update((p) => ({ ...p, email: $event }))"
+                  formControlName="email"
                   [readonly]="!isEditing()"
                   placeholder="Enter cooperative email"
                 />
@@ -236,7 +227,7 @@
               <app-cooperative-location-map [singlePinOnly]="true" />
               <p class="mt-2 text-xs text-gray-500">Map data © OpenStreetMap contributors. Pin: Lat 12.5867° N, Lon 104.8667° E (Kampong Thom area).</p>
             </div>
-          </div>
+          </form>
 
           @if (isEditing()) {
             <div class="rounded-lg border border-blue-200 bg-blue-50 p-4">
@@ -349,10 +340,10 @@
                 </div>
               </div>
 
-              <div class="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-4">
+              <form [formGroup]="dossierForm" class="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-4">
                 <mat-form-field appearance="outline" class="w-full">
                   <mat-label>Document Name</mat-label>
-                  <input matInput type="text" placeholder="e.g., Land Certificate" [(ngModel)]="dossierDocName" />
+                  <input matInput type="text" placeholder="e.g., Land Certificate" formControlName="docName" />
                 </mat-form-field>
 
                 <input
@@ -380,7 +371,7 @@
                     <p class="mt-3 truncate px-2 text-xs font-medium text-[#032EA1]">{{ selectedFile.name }}</p>
                   }
                 </div>
-              </div>
+              </form>
 
               <div class="flex justify-end gap-2 border-t border-gray-200 bg-white px-5 py-3">
                 <button

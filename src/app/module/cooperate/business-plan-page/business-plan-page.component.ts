@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, ElementRef, ViewChild, computed, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { FormsModule } from '@angular/forms';
+import { FormBuilder, FormControl, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { UiAutocompleteComponent } from '@/app/common-component/ui-autocomplete/ui-autocomplete.component';
 
@@ -112,12 +112,13 @@ const PLAN_PREFILL_BY_ID: Record<string, Record<string, string>> = {
 @Component({
   selector: 'app-business-plan-page',
   standalone: true,
-  imports: [CommonModule, FormsModule, UiAutocompleteComponent, MatButtonModule],
+  imports: [CommonModule, ReactiveFormsModule, UiAutocompleteComponent, MatButtonModule],
   templateUrl: './business-plan-page.component.html',
   styleUrl: './business-plan-page.component.scss',
 })
 export class BusinessPlanPageComponent {
   @ViewChild('exportContentRef') exportContentRef?: ElementRef<HTMLDivElement>;
+  private readonly fb = inject(FormBuilder);
   private readonly router = inject(Router);
 
   readonly pastPlans = PAST_PLANS;
@@ -163,12 +164,14 @@ export class BusinessPlanPageComponent {
   ];
 
   readonly historySearch = signal('');
-  readonly historyStatusFilter = signal('All');
+  readonly historyStatusFilter = this.fb.nonNullable.group({
+    status: ['All']
+  });
   readonly expandedSections = signal<string[]>(['1']);
   readonly expandedSubsections = signal<string[]>([]);
   readonly completedSections = signal<string[]>(['1']);
   readonly isExportingPdf = signal(false);
-  readonly sectionContent = signal<Record<string, string>>({});
+  readonly sectionContentForm = this.fb.record<FormControl<string>>({});
 
   readonly selectedPlan = signal<PlanRow | null>((history.state?.fromPlan ?? null) as PlanRow | null);
   readonly isNewPlan = signal(this.router.url.endsWith('/new'));
@@ -181,10 +184,10 @@ export class BusinessPlanPageComponent {
 
   readonly filteredPastPlans = computed(() => {
     const q = this.historySearch().trim().toLowerCase();
-    const status = this.historyStatusFilter();
+    const selectedStatus = this.historyStatusFilter.controls.status.value;
     return this.pastPlans.filter((p) => {
       const matchesSearch = !q || p.title.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
-      const matchesStatus = status === 'All' || p.status === status;
+      const matchesStatus = selectedStatus === 'All' || p.status === selectedStatus;
       return matchesSearch && matchesStatus;
     });
   });
@@ -194,8 +197,19 @@ export class BusinessPlanPageComponent {
   }
 
   constructor() {
+    for (const section of this.sections) {
+      if (section.subsections?.length) {
+        for (const sub of section.subsections) {
+          this.getSectionControl(sub.id);
+        }
+      } else {
+        this.getSectionControl(section.id);
+      }
+    }
     const prefill = this.selectedPlan() ? PLAN_PREFILL_BY_ID[this.selectedPlan()!.id] ?? {} : {};
-    this.sectionContent.set(prefill);
+    for (const [key, value] of Object.entries(prefill)) {
+      this.getSectionControl(key).setValue(value);
+    }
   }
 
   navigateNew(): void {
@@ -211,7 +225,10 @@ export class BusinessPlanPageComponent {
   openPlan(plan: PlanRow): void {
     this.router.navigateByUrl('/dashboard/business-plans/new', { state: { fromPlan: plan } });
     this.selectedPlan.set(plan);
-    this.sectionContent.set(PLAN_PREFILL_BY_ID[plan.id] ?? {});
+    const next = PLAN_PREFILL_BY_ID[plan.id] ?? {};
+    for (const key of Object.keys(this.sectionContentForm.controls)) {
+      this.sectionContentForm.controls[key].setValue(next[key] ?? '');
+    }
     this.isNewPlan.set(true);
   }
 
@@ -236,8 +253,12 @@ export class BusinessPlanPageComponent {
     this.expandedSubsections.set([]);
   }
 
-  setSectionContent(key: string, value: string): void {
-    this.sectionContent.update((prev) => ({ ...prev, [key]: value }));
+  getSectionControl(key: string): FormControl<string> {
+    const control = this.sectionContentForm.controls[key];
+    if (control) return control;
+    const created = this.fb.nonNullable.control('');
+    this.sectionContentForm.addControl(key, created);
+    return created;
   }
 
   async exportPdf(): Promise<void> {

@@ -15,7 +15,7 @@
         </button>
       </div>
 
-      <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+      <form [formGroup]="committeeForm" class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
         <div class="flex items-start gap-4">
           <span class="material-symbols-outlined mt-0.5 shrink-0 text-gray-400">event</span>
           <div class="min-w-0 flex-1">
@@ -26,8 +26,7 @@
               <mat-form-field appearance="outline" class="w-full sm:max-w-xl sm:flex-1 committee-compact-field">
                 <mat-select
                   id="committee-version-history"
-                  [ngModel]="selectedPeriod()"
-                  (ngModelChange)="selectedPeriod.set($event)"
+                  formControlName="selectedPeriod"
                   placeholder="Select Committee Term Period"
                   aria-label="Select committee term period"
                 >
@@ -39,7 +38,7 @@
               <button
                 mat-stroked-button
                 type="button"
-                (click)="openEditModal(selectedPeriod())"
+                (click)="openEditModal(committeeForm.controls.selectedPeriod.value)"
                 class="ui-btn ui-btn-sm ui-btn-outline-primary shrink-0"
               >
                 <span class="material-symbols-outlined">edit</span>
@@ -48,7 +47,7 @@
             </div>
           </div>
         </div>
-      </div>
+      </form>
 
       <div class="rounded-xl border border-blue-800 bg-gradient-to-r from-[#032EA1] to-[#021c5e] p-3 text-white shadow-sm">
         <div class="grid grid-cols-1 gap-2 md:grid-cols-3">
@@ -170,7 +169,7 @@
             </div>
           </div>
 
-          <div class="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-4">
+          <form [formGroup]="committeeForm" class="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-4">
             <div class="rounded-xl border border-gray-200 bg-gray-50 p-3">
               <p class="mb-2 text-sm font-semibold text-gray-900">Committee Period</p>
               <div class="grid grid-cols-1 gap-2.5 md:grid-cols-2">
@@ -180,8 +179,8 @@
                     <input
                       matInput
                       [matDatepicker]="fromPicker"
-                      [ngModel]="periodFromDateValue()"
-                      (ngModelChange)="onPeriodFromDateChange($event)"
+                      [value]="periodFromDateValue()"
+                      (dateChange)="onPeriodFromDateChange($event.value)"
                       placeholder="mm/dd/yyyy"
                       aria-label="Committee period start date"
                     />
@@ -195,8 +194,8 @@
                     <input
                       matInput
                       [matDatepicker]="toPicker"
-                      [ngModel]="periodToDateValue()"
-                      (ngModelChange)="onPeriodToDateChange($event)"
+                      [value]="periodToDateValue()"
+                      (dateChange)="onPeriodToDateChange($event.value)"
                       placeholder="mm/dd/yyyy"
                       aria-label="Committee period end date"
                     />
@@ -208,14 +207,14 @@
             </div>
 
             <div class="overflow-hidden rounded-xl border border-gray-200">
-              @for (row of committeeAssignments(); track $index; let index = $index) {
-                <div class="grid border-b border-gray-200 last:border-b-0" style="grid-template-columns: 2rem 1fr 1fr 2.5rem">
+              <div formArrayName="assignments">
+              @for (row of assignmentRows.controls; track $index; let index = $index) {
+                <div class="grid border-b border-gray-200 last:border-b-0" style="grid-template-columns: 2rem 1fr 1fr 2.5rem" [formGroupName]="index">
                   <div class="flex select-none items-center justify-center border-r border-gray-200 bg-gray-50 text-center text-xs font-semibold text-gray-400">{{ index + 1 }}</div>
                   <div class="border-r border-gray-200 px-3 py-2">
                     <mat-form-field appearance="outline" class="w-full committee-row-field committee-modal-field">
                       <mat-select
-                        [ngModel]="row.role"
-                        (ngModelChange)="updateAssignmentRow(index, 'role', $event)"
+                        formControlName="role"
                         placeholder="Role List"
                       >
                         <mat-option value="chairman">Chairman</mat-option>
@@ -230,8 +229,7 @@
                   <div class="border-r border-gray-200 px-3 py-2">
                     <mat-form-field appearance="outline" class="w-full committee-row-field committee-modal-field">
                       <mat-select
-                        [ngModel]="row.memberId"
-                        (ngModelChange)="updateAssignmentRow(index, 'memberId', $event)"
+                        formControlName="memberId"
                         placeholder="Member List"
                       >
                         @for (member of currentCommittee; track member.id) {
@@ -245,7 +243,7 @@
                       mat-button
                       type="button"
                       (click)="removeAssignmentRow(index)"
-                      [disabled]="committeeAssignments().length === 1"
+                      [disabled]="assignmentRows.length === 1"
                       class="ui-btn ui-btn-sm ui-btn-ghost-danger p-1.5"
                       [attr.aria-label]="'Remove row ' + (index + 1)"
                     >
@@ -254,6 +252,7 @@
                   </div>
                 </div>
               }
+              </div>
             </div>
 
             <div class="flex justify-start">
@@ -269,11 +268,11 @@
             </div>
 
             <div class="rounded-xl border border-gray-200 bg-gray-50 p-3">
-              <mat-checkbox [ngModel]="setActiveCommittee()" (ngModelChange)="setActiveCommittee.set($event)" color="primary">
+              <mat-checkbox formControlName="setActiveCommittee" color="primary">
                 Set Active Committee
               </mat-checkbox>
             </div>
-          </div>
+          </form>
 
           <div class="flex shrink-0 justify-end gap-2 border-t border-gray-200 bg-white px-5 py-3">
             <button

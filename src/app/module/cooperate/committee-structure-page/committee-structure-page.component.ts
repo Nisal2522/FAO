@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { FormsModule } from '@angular/forms';
+import { FormArray, FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
@@ -42,7 +42,7 @@ type CommitteePeriod = {
   standalone: true,
   imports: [
     CommonModule,
-    FormsModule,
+    ReactiveFormsModule,
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
@@ -56,6 +56,7 @@ type CommitteePeriod = {
   styleUrl: './committee-structure-page.component.scss',
 })
 export class CommitteeStructurePageComponent {
+  private readonly fb = inject(FormBuilder);
   readonly committeePeriods: CommitteePeriod[] = [
     {
       id: 'current',
@@ -170,11 +171,13 @@ export class CommitteeStructurePageComponent {
 
   readonly showAddModal = signal(false);
   readonly editingPeriodId = signal<string | null>(null);
-  readonly selectedPeriod = signal('current');
-  readonly setActiveCommittee = signal(false);
-  readonly committeeAssignments = signal<CommitteeAssignmentRow[]>([{ role: '', memberId: '' }]);
-  readonly periodFrom = signal('');
-  readonly periodTo = signal('');
+  readonly committeeForm = this.fb.nonNullable.group({
+    selectedPeriod: ['current'],
+    setActiveCommittee: [false],
+    periodFrom: [''],
+    periodTo: [''],
+    assignments: this.fb.array([this.createAssignmentRow()])
+  });
 
   readonly selectedEditingPeriodLabel = computed(() => {
     const id = this.editingPeriodId();
@@ -195,9 +198,12 @@ export class CommitteeStructurePageComponent {
 
   openAddModal(): void {
     this.editingPeriodId.set(null);
-    this.periodFrom.set('');
-    this.periodTo.set('');
-    this.committeeAssignments.set([{ role: '', memberId: '' }]);
+    this.committeeForm.patchValue({
+      periodFrom: '',
+      periodTo: '',
+      setActiveCommittee: false
+    });
+    this.resetAssignments([{ role: '', memberId: '' }]);
     this.showAddModal.set(true);
   }
 
@@ -205,9 +211,11 @@ export class CommitteeStructurePageComponent {
     const period = this.committeePeriods.find((p) => p.id === periodId);
     if (!period) return;
     this.editingPeriodId.set(periodId);
-    this.periodFrom.set(period.from);
-    this.periodTo.set(period.to);
-    this.committeeAssignments.set(period.assignments.map((a) => ({ ...a })));
+    this.committeeForm.patchValue({
+      periodFrom: period.from,
+      periodTo: period.to
+    });
+    this.resetAssignments(period.assignments.map((a) => ({ ...a })));
     this.showAddModal.set(true);
   }
 
@@ -217,34 +225,46 @@ export class CommitteeStructurePageComponent {
   }
 
   addAssignmentRow(): void {
-    this.committeeAssignments.update((rows) => [...rows, { role: '', memberId: '' }]);
+    this.assignmentRows.push(this.createAssignmentRow());
   }
 
   removeAssignmentRow(index: number): void {
-    this.committeeAssignments.update((rows) => {
-      if (rows.length === 1) return rows;
-      return rows.filter((_, i) => i !== index);
-    });
-  }
-
-  updateAssignmentRow(index: number, key: keyof CommitteeAssignmentRow, value: string): void {
-    this.committeeAssignments.update((rows) => rows.map((row, i) => (i === index ? { ...row, [key]: value } : row)));
+    if (this.assignmentRows.length === 1) return;
+    this.assignmentRows.removeAt(index);
   }
 
   periodFromDateValue(): Date | null {
-    return this.parseIsoDate(this.periodFrom());
+    return this.parseIsoDate(this.committeeForm.controls.periodFrom.value);
   }
 
   periodToDateValue(): Date | null {
-    return this.parseIsoDate(this.periodTo());
+    return this.parseIsoDate(this.committeeForm.controls.periodTo.value);
   }
 
   onPeriodFromDateChange(value: Date | null): void {
-    this.periodFrom.set(this.toIsoDate(value));
+    this.committeeForm.controls.periodFrom.setValue(this.toIsoDate(value));
   }
 
   onPeriodToDateChange(value: Date | null): void {
-    this.periodTo.set(this.toIsoDate(value));
+    this.committeeForm.controls.periodTo.setValue(this.toIsoDate(value));
+  }
+
+  get assignmentRows(): FormArray {
+    return this.committeeForm.controls.assignments;
+  }
+
+  private createAssignmentRow(value?: CommitteeAssignmentRow) {
+    return this.fb.nonNullable.group({
+      role: [value?.role ?? ''],
+      memberId: [value?.memberId ?? '']
+    });
+  }
+
+  private resetAssignments(assignments: CommitteeAssignmentRow[]): void {
+    this.assignmentRows.clear();
+    for (const assignment of assignments) {
+      this.assignmentRows.push(this.createAssignmentRow(assignment));
+    }
   }
 
   private parseIsoDate(value: string): Date | null {

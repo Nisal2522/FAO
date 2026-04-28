@@ -1,4 +1,5 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { inject, Injectable, computed, signal } from '@angular/core';
+import { FormBuilder, Validators } from '@angular/forms';
 import { AssetForm, AssetRow, DisposalFormState, DisposalRequestRow, UsageFormState, UsageLogRow } from './asset-management.types';
 
 const DRAWER_ANIM_MS = 200;
@@ -45,6 +46,8 @@ const INITIAL_DISPOSAL_REQUESTS: DisposalRequestRow[] = [
 
 @Injectable()
 export class AssetManagementState {
+  private readonly fb = inject(FormBuilder);
+
   readonly inventoryDisplayedColumns: string[] = ['id', 'asset', 'type', 'acquisition', 'value', 'condition', 'assetStatus', 'status', 'actions'];
   readonly usageDisplayedColumns: string[] = ['assetName', 'period', 'user', 'duration', 'purpose', 'actions'];
   readonly disposalDisplayedColumns: string[] = ['requestId', 'assetName', 'disposalMethod', 'submittedDate', 'status', 'actions'];
@@ -53,21 +56,45 @@ export class AssetManagementState {
   readonly showAddModal = signal(false);
   readonly addModalVisible = signal(false);
   readonly editingAsset = signal<string | null>(null);
-  assetForm: AssetForm = { ...EMPTY_FORM };
+  readonly assetForm = this.fb.nonNullable.group({
+    type: ['', Validators.required],
+    name: ['', Validators.required],
+    serialNumber: ['', Validators.required],
+    acquisitionDate: ['', Validators.required],
+    acquisitionMethod: ['', Validators.required],
+    value: ['', Validators.required],
+    location: ['', Validators.required],
+    custodian: ['', Validators.required],
+    assetStatus: ['', Validators.required],
+    description: ['', Validators.required]
+  });
   readonly inventorySearch = signal('');
 
   readonly showConditionModal = signal(false);
-  conditionFormAssetId = '';
-  conditionFormRating = '';
+  readonly conditionForm = this.fb.nonNullable.group({
+    assetId: [''],
+    rating: ['']
+  });
 
   readonly usageDrawerOpen = signal(false);
   readonly usageDrawerVisible = signal(false);
-  usageForm: UsageFormState = { ...EMPTY_USAGE_FORM };
+  readonly usageForm = this.fb.nonNullable.group({
+    assetId: [''],
+    periodStart: [''],
+    periodEnd: [''],
+    user: [''],
+    duration: [''],
+    purpose: ['']
+  });
   readonly usageHistorySearch = signal('');
 
   readonly disposalDrawerOpen = signal(false);
   readonly disposalDrawerVisible = signal(false);
-  disposalForm: DisposalFormState = { ...EMPTY_DISPOSAL_FORM };
+  readonly disposalForm = this.fb.nonNullable.group({
+    assetId: [''],
+    justification: [''],
+    disposalMethod: ['']
+  });
   readonly disposalSearch = signal('');
 
   readonly assets = signal<AssetRow[]>([
@@ -125,7 +152,7 @@ export class AssetManagementState {
 
   openAddModal(): void {
     this.editingAsset.set(null);
-    this.assetForm = { ...EMPTY_FORM };
+    this.assetForm.reset({ ...EMPTY_FORM });
     this.showAddModal.set(true);
     setTimeout(() => this.addModalVisible.set(true), 0);
   }
@@ -134,27 +161,36 @@ export class AssetManagementState {
     setTimeout(() => {
       this.showAddModal.set(false);
       this.editingAsset.set(null);
-      this.assetForm = { ...EMPTY_FORM };
+      this.assetForm.reset({ ...EMPTY_FORM });
     }, DRAWER_ANIM_MS);
   }
   openEditModal(asset: AssetRow): void {
     this.editingAsset.set(asset.id);
-    this.assetForm = { type: asset.type.toLowerCase().replace(/ /g, '-'), name: asset.name, serialNumber: asset.serialNumber, acquisitionDate: asset.acquisitionDate, acquisitionMethod: asset.acquisitionMethod.toLowerCase(), value: asset.value, location: asset.location, custodian: asset.custodian, assetStatus: asset.assetStatus.toLowerCase(), description: '' };
+    this.assetForm.reset({
+      type: asset.type.toLowerCase().replace(/ /g, '-'),
+      name: asset.name,
+      serialNumber: asset.serialNumber,
+      acquisitionDate: asset.acquisitionDate,
+      acquisitionMethod: asset.acquisitionMethod.toLowerCase(),
+      value: asset.value,
+      location: asset.location,
+      custodian: asset.custodian,
+      assetStatus: asset.assetStatus.toLowerCase(),
+      description: ''
+    });
     this.showAddModal.set(true);
     setTimeout(() => this.addModalVisible.set(true), 0);
   }
   openConditionModal(asset: AssetRow): void {
-    this.conditionFormAssetId = asset.id;
-    this.conditionFormRating = asset.condition.toLowerCase();
+    this.conditionForm.reset({ assetId: asset.id, rating: asset.condition.toLowerCase() });
     this.showConditionModal.set(true);
   }
   closeConditionModal(): void {
     this.showConditionModal.set(false);
-    this.conditionFormAssetId = '';
-    this.conditionFormRating = '';
+    this.conditionForm.reset({ assetId: '', rating: '' });
   }
   openUsageDrawer(): void {
-    this.usageForm = { ...EMPTY_USAGE_FORM };
+    this.usageForm.reset({ ...EMPTY_USAGE_FORM });
     this.usageDrawerOpen.set(true);
     setTimeout(() => this.usageDrawerVisible.set(true), 0);
   }
@@ -162,22 +198,34 @@ export class AssetManagementState {
     this.usageDrawerVisible.set(false);
     setTimeout(() => {
       this.usageDrawerOpen.set(false);
-      this.usageForm = { ...EMPTY_USAGE_FORM };
+      this.usageForm.reset({ ...EMPTY_USAGE_FORM });
     }, DRAWER_ANIM_MS);
   }
   submitUsageRecord(): void {
-    const asset = this.assets().find((a) => a.id === this.usageForm.assetId);
-    if (!asset || !this.usageForm.periodStart.trim() || !this.usageForm.user.trim() || !this.usageForm.duration.trim() || !this.usageForm.purpose.trim()) return;
+    const formValue: UsageFormState = this.usageForm.getRawValue();
+    const asset = this.assets().find((a) => a.id === formValue.assetId);
+    if (!asset || !formValue.periodStart.trim() || !formValue.user.trim() || !formValue.duration.trim() || !formValue.purpose.trim()) return;
     this.usageLogs.update((prev) => {
       const maxNum = prev.reduce((acc, row) => Math.max(acc, Number.parseInt((/^UL-(\d+)$/i.exec(row.id)?.[1] ?? '0'), 10)), 0);
       const nextId = `UL-${String(maxNum + 1).padStart(3, '0')}`;
-      return [...prev, { id: nextId, assetName: asset.name, periodStart: this.usageForm.periodStart, periodEnd: this.usageForm.periodEnd.trim() || this.usageForm.periodStart, user: this.usageForm.user.trim(), duration: this.usageForm.duration.trim(), purpose: this.usageForm.purpose.trim() }];
+      return [
+        ...prev,
+        {
+          id: nextId,
+          assetName: asset.name,
+          periodStart: formValue.periodStart,
+          periodEnd: formValue.periodEnd.trim() || formValue.periodStart,
+          user: formValue.user.trim(),
+          duration: formValue.duration.trim(),
+          purpose: formValue.purpose.trim()
+        }
+      ];
     });
     this.closeUsageDrawer();
   }
   deleteUsage(id: string): void { this.usageLogs.update((prev) => prev.filter((r) => r.id !== id)); }
   openDisposalDrawer(): void {
-    this.disposalForm = { ...EMPTY_DISPOSAL_FORM };
+    this.disposalForm.reset({ ...EMPTY_DISPOSAL_FORM });
     this.disposalDrawerOpen.set(true);
     setTimeout(() => this.disposalDrawerVisible.set(true), 0);
   }
@@ -185,19 +233,20 @@ export class AssetManagementState {
     this.disposalDrawerVisible.set(false);
     setTimeout(() => {
       this.disposalDrawerOpen.set(false);
-      this.disposalForm = { ...EMPTY_DISPOSAL_FORM };
+      this.disposalForm.reset({ ...EMPTY_DISPOSAL_FORM });
     }, DRAWER_ANIM_MS);
   }
   submitDisposalRequest(): void {
-    const asset = this.assets().find((a) => a.id === this.disposalForm.assetId);
+    const formValue: DisposalFormState = this.disposalForm.getRawValue();
+    const asset = this.assets().find((a) => a.id === formValue.assetId);
     const methodLabelMap: Record<string, string> = { sell: 'Sell', scrap: 'Scrap', transfer: 'Transfer', 'write-off': 'Write Off' };
-    const methodLabel = methodLabelMap[this.disposalForm.disposalMethod] ?? '';
-    if (!asset || !this.disposalForm.justification.trim() || !methodLabel) return;
+    const methodLabel = methodLabelMap[formValue.disposalMethod] ?? '';
+    if (!asset || !formValue.justification.trim() || !methodLabel) return;
     const submittedDate = new Date().toISOString().slice(0, 10);
     this.disposalRequests.update((prev) => {
       const maxNum = prev.reduce((acc, row) => Math.max(acc, Number.parseInt((/^DR-(\d+)$/i.exec(row.id)?.[1] ?? '0'), 10)), 0);
       const nextId = `DR-${String(maxNum + 1).padStart(3, '0')}`;
-      return [...prev, { id: nextId, assetName: asset.name, justification: this.disposalForm.justification.trim(), disposalMethod: methodLabel, submittedDate, status: 'Pending' }];
+      return [...prev, { id: nextId, assetName: asset.name, justification: formValue.justification.trim(), disposalMethod: methodLabel, submittedDate, status: 'Pending' }];
     });
     this.closeDisposalDrawer();
   }

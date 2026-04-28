@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { FormsModule } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSortModule, Sort } from '@angular/material/sort';
@@ -54,11 +54,12 @@ const DRAWER_ANIM_MS = 200;
 @Component({
   selector: 'app-member360-form-page',
   standalone: true,
-  imports: [CommonModule, FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatTableModule, MatSortModule],
+  imports: [CommonModule, ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatTableModule, MatSortModule],
   templateUrl: './member360-form-page.component.html',
   styleUrl: './member360-form-page.component.scss',
 })
 export class Member360FormPageComponent {
+  private readonly fb = inject(FormBuilder);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
 
@@ -100,23 +101,39 @@ export class Member360FormPageComponent {
   readonly docPanelVisible = signal(false);
   readonly docEditRow = signal<number | null>(null);
 
-  landForm: LandRow = { ...EMPTY_LAND };
-  cropForm: CropRow = { ...EMPTY_CROP };
-  docForm: DocRow = { ...EMPTY_DOC };
-  formData: ProfileFormData = {
-    nameWithInitial: '',
-    fullName: '',
-    fixedPhone: '',
-    mobilePhone: '',
-    nicPpNo: '',
-    address: '',
-    region: '',
-    city: '',
-    fieldOfficer: '',
-    gender: '',
-    contactPerson: '',
-    contactPersonPhone: ''
-  };
+  readonly landForm = this.fb.nonNullable.group({
+    name: ['', Validators.required],
+    extend: ['', Validators.required],
+    status: ['', Validators.required],
+    certifications: this.fb.nonNullable.control<string[]>([])
+  });
+  readonly cropForm = this.fb.nonNullable.group({
+    landName: ['', Validators.required],
+    cropName: ['', Validators.required],
+    yield: ['', Validators.required],
+    plants: ['']
+  });
+  readonly docForm = this.fb.nonNullable.group({
+    docName: ['', Validators.required],
+    landName: [''],
+    uploadDate: [''],
+    fileSize: [''],
+    fileName: ['']
+  });
+  readonly profileForm = this.fb.nonNullable.group({
+    nameWithInitial: ['', Validators.required],
+    fullName: ['', Validators.required],
+    fixedPhone: [''],
+    mobilePhone: [''],
+    nicPpNo: [''],
+    address: ['', Validators.required],
+    region: [''],
+    city: [''],
+    fieldOfficer: [''],
+    gender: [''],
+    contactPerson: [''],
+    contactPersonPhone: ['']
+  });
 
   readonly sortedLandRows = computed(() => {
     const rows = this.landRows();
@@ -228,7 +245,7 @@ export class Member360FormPageComponent {
 
   openNewLand(): void {
     this.landEditRow.set(null);
-    this.landForm = { ...EMPTY_LAND };
+    this.landForm.reset({ ...EMPTY_LAND });
     this.landPanelOpen.set(true);
     setTimeout(() => this.landPanelVisible.set(true), 0);
   }
@@ -237,7 +254,7 @@ export class Member360FormPageComponent {
     const row = this.landRows()[index];
     if (!row) return;
     this.landEditRow.set(index);
-    this.landForm = { ...row, certifications: [...row.certifications] };
+    this.landForm.reset({ ...row, certifications: [...row.certifications] });
     this.landPanelOpen.set(true);
     setTimeout(() => this.landPanelVisible.set(true), 0);
   }
@@ -247,14 +264,15 @@ export class Member360FormPageComponent {
     setTimeout(() => {
       this.landPanelOpen.set(false);
       this.landEditRow.set(null);
-      this.landForm = { ...EMPTY_LAND };
+      this.landForm.reset({ ...EMPTY_LAND });
     }, DRAWER_ANIM_MS);
   }
 
   saveLand(): void {
+    const formValue: LandRow = this.landForm.getRawValue();
     const idx = this.landEditRow();
-    if (idx === null) this.landRows.update((rows) => [...rows, { ...this.landForm }]);
-    else this.landRows.update((rows) => rows.map((r, i) => (i === idx ? { ...this.landForm } : r)));
+    if (idx === null) this.landRows.update((rows) => [...rows, { ...formValue }]);
+    else this.landRows.update((rows) => rows.map((r, i) => (i === idx ? { ...formValue } : r)));
     this.closeLandPanel();
   }
 
@@ -278,7 +296,7 @@ export class Member360FormPageComponent {
 
   openNewCrop(): void {
     this.cropEditRow.set(null);
-    this.cropForm = { ...EMPTY_CROP };
+    this.cropForm.reset({ ...EMPTY_CROP });
     this.cropPanelOpen.set(true);
     setTimeout(() => this.cropPanelVisible.set(true), 0);
   }
@@ -287,7 +305,7 @@ export class Member360FormPageComponent {
     const row = this.cropRows()[index];
     if (!row) return;
     this.cropEditRow.set(index);
-    this.cropForm = { ...row };
+    this.cropForm.reset({ ...row });
     this.cropPanelOpen.set(true);
     setTimeout(() => this.cropPanelVisible.set(true), 0);
   }
@@ -297,14 +315,15 @@ export class Member360FormPageComponent {
     setTimeout(() => {
       this.cropPanelOpen.set(false);
       this.cropEditRow.set(null);
-      this.cropForm = { ...EMPTY_CROP };
+      this.cropForm.reset({ ...EMPTY_CROP });
     }, DRAWER_ANIM_MS);
   }
 
   saveCrop(): void {
+    const formValue: CropRow = this.cropForm.getRawValue();
     const idx = this.cropEditRow();
-    if (idx === null) this.cropRows.update((rows) => [...rows, { ...this.cropForm }]);
-    else this.cropRows.update((rows) => rows.map((r, i) => (i === idx ? { ...this.cropForm } : r)));
+    if (idx === null) this.cropRows.update((rows) => [...rows, { ...formValue }]);
+    else this.cropRows.update((rows) => rows.map((r, i) => (i === idx ? { ...formValue } : r)));
     this.closeCropPanel();
   }
 
@@ -328,7 +347,7 @@ export class Member360FormPageComponent {
 
   openNewDoc(): void {
     this.docEditRow.set(null);
-    this.docForm = { ...EMPTY_DOC };
+    this.docForm.reset({ ...EMPTY_DOC });
     this.docPanelOpen.set(true);
     setTimeout(() => this.docPanelVisible.set(true), 0);
   }
@@ -337,7 +356,7 @@ export class Member360FormPageComponent {
     const row = this.docRows()[index];
     if (!row) return;
     this.docEditRow.set(index);
-    this.docForm = { ...row };
+    this.docForm.reset({ ...row });
     this.docPanelOpen.set(true);
     setTimeout(() => this.docPanelVisible.set(true), 0);
   }
@@ -347,7 +366,7 @@ export class Member360FormPageComponent {
     setTimeout(() => {
       this.docPanelOpen.set(false);
       this.docEditRow.set(null);
-      this.docForm = { ...EMPTY_DOC };
+      this.docForm.reset({ ...EMPTY_DOC });
     }, DRAWER_ANIM_MS);
   }
 
@@ -355,17 +374,17 @@ export class Member360FormPageComponent {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
     if (!file) return;
-    this.docForm = {
-      ...this.docForm,
+    this.docForm.patchValue({
       fileName: file.name,
       fileSize: `${(file.size / 1024 / 1024).toFixed(1)} MB`
-    };
+    });
   }
 
   saveDoc(): void {
+    const formValue: DocRow = this.docForm.getRawValue();
     const idx = this.docEditRow();
     const now = new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' });
-    const entry: DocRow = { ...this.docForm, uploadDate: this.docForm.uploadDate || now };
+    const entry: DocRow = { ...formValue, uploadDate: formValue.uploadDate || now };
     if (idx === null) this.docRows.update((rows) => [...rows, entry]);
     else this.docRows.update((rows) => rows.map((r, i) => (i === idx ? entry : r)));
     this.closeDocPanel();
@@ -392,8 +411,7 @@ export class Member360FormPageComponent {
   private hydrateEditData(member: MemberData): void {
     const parts = member.fullName.split(' ');
     const initials = `${parts.map((p) => p[0]).join('. ')}.`;
-    this.formData = {
-      ...this.formData,
+    this.profileForm.patchValue({
       nameWithInitial: `${initials} ${parts[parts.length - 1]}`,
       fullName: member.fullName,
       mobilePhone: member.phone,
@@ -402,7 +420,7 @@ export class Member360FormPageComponent {
       region: 'Cambodia',
       city: member.village.replace(' Village', ''),
       gender: member.gender.toLowerCase()
-    };
+    });
     this.profileImage.set(farmerMemberPortraitUrl(member));
     this.landRows.set([{ name: 'North Rice Field', extend: '5.2', status: 'Active', certifications: ['USDA-NOP'] }]);
     this.cropRows.set([{ landName: 'North Rice Field', cropName: 'Rice', yield: '3.5 tons/ha', plants: 'N/A' }]);

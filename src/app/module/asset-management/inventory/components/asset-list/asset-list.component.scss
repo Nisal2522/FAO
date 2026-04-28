@@ -1,0 +1,5 @@
+:host ::ng-deep .mat-mdc-header-cell.mat-column-type,
+:host ::ng-deep .mat-mdc-cell.mat-column-type {
+  justify-content: flex-start !important;
+  text-align: left !important;
+}

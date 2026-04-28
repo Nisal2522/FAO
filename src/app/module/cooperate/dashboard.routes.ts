@@ -46,8 +46,7 @@ export const DASHBOARD_ROUTES: Routes = [
       },
       {
         path: COOPERATIVE_ROUTE_SEGMENTS.assets,
-        loadComponent: () =>
-          import('./asset-management-page/asset-management-page.component').then((m) => m.AssetManagementPageComponent)
+        loadChildren: () => import('../asset-management/asset-management.routes').then((m) => m.ASSET_MANAGEMENT_ROUTES)
       },
       {
         path: COOPERATIVE_ROUTE_SEGMENTS.knowledge,

@@ -1,17 +1,3 @@
-:host ::ng-deep .mat-mdc-header-cell.mat-column-type,
-:host ::ng-deep .mat-mdc-cell.mat-column-type {
-  justify-content: flex-start !important;
-  text-align: left !important;
-}
-
-:host ::ng-deep .mat-mdc-header-cell.mat-column-type {
-  align-items: center;
-}
-
-:host ::ng-deep .mat-mdc-cell.mat-column-type .inline-flex {
-  justify-content: flex-start !important;
-}
-
 :host ::ng-deep .compact-field {
   .mat-mdc-form-field-subscript-wrapper {
     display: none;

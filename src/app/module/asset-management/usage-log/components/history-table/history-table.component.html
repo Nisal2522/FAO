@@ -1,0 +1,27 @@
+<div class="relative min-h-[420px]">
+  <div class="flex w-full flex-col">
+    <div class="flex flex-col gap-2 pb-3 sm:flex-row sm:items-center sm:justify-between">
+      <h3 class="text-base font-semibold text-gray-900">Usage History</h3>
+      <div class="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
+        <div class="relative w-full sm:max-w-xs"><app-ui-autocomplete [value]="s.usageHistorySearch()" [showSuggestions]="false" placeholder="Search usage records..." ariaLabel="Search usage records" (valueChange)="s.onUsageSearchChange($event)" /></div>
+        @if (!s.usageDrawerOpen()) { <button mat-flat-button type="button" (click)="s.openUsageDrawer()" class="ui-btn ui-btn-sm ui-btn-primary whitespace-nowrap"><span class="material-symbols-outlined">add</span> Record Usage</button> }
+      </div>
+    </div>
+    <div class="w-full min-w-0 flex-1 overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-[0_4px_24px_-4px_rgba(3,46,161,0.08),0_2px_8px_-2px_rgba(0,0,0,0.06)]">
+      <div class="w-full min-w-0 overflow-hidden">
+        <table mat-table [dataSource]="s.filteredUsageLogs()" class="w-full table-fixed border-collapse text-left">
+          <ng-container matColumnDef="assetName"><th mat-header-cell *matHeaderCellDef class="w-[20%] px-2 py-2.5 text-left text-[10px] font-bold uppercase tracking-wider u-text-primary sm:px-3 sm:text-[11px]">Asset Name</th><td mat-cell *matCellDef="let log" class="max-w-0 px-2 py-2.5 align-middle sm:px-3"><span class="line-clamp-2 text-xs font-semibold leading-snug text-gray-900 sm:text-sm">{{ log.assetName }}</span></td></ng-container>
+          <ng-container matColumnDef="period"><th mat-header-cell *matHeaderCellDef class="w-[18%] px-2 py-2.5 text-left text-[10px] font-bold uppercase tracking-wider u-text-primary sm:px-3 sm:text-[11px]">Select Period</th><td mat-cell *matCellDef="let log" class="max-w-0 px-2 py-2.5 align-middle sm:px-3"><span class="block line-clamp-2 text-xs leading-snug text-gray-700">{{ s.formatUsagePeriodRange(log.periodStart, log.periodEnd) }}</span></td></ng-container>
+          <ng-container matColumnDef="user"><th mat-header-cell *matHeaderCellDef class="w-[14%] px-2 py-2.5 text-left text-[10px] font-bold uppercase tracking-wider u-text-primary sm:px-3 sm:text-[11px]">User</th><td mat-cell *matCellDef="let log" class="max-w-0 px-2 py-2.5 align-middle sm:px-3"><span class="line-clamp-2 text-xs text-gray-700">{{ log.user }}</span></td></ng-container>
+          <ng-container matColumnDef="duration"><th mat-header-cell *matHeaderCellDef class="w-[10%] px-2 py-2.5 text-left text-[10px] font-bold uppercase tracking-wider u-text-primary sm:px-3 sm:text-[11px]">Duration</th><td mat-cell *matCellDef="let log" class="whitespace-nowrap px-2 py-2.5 align-middle sm:px-3"><span class="text-xs text-gray-700">{{ log.duration }}</span></td></ng-container>
+          <ng-container matColumnDef="purpose"><th mat-header-cell *matHeaderCellDef class="w-[30%] px-2 py-2.5 text-left text-[10px] font-bold uppercase tracking-wider u-text-primary sm:px-3 sm:text-[11px]">Purpose</th><td mat-cell *matCellDef="let log" class="max-w-0 px-2 py-2.5 align-middle sm:px-3"><span class="block line-clamp-2 text-xs leading-snug text-gray-700">{{ log.purpose }}</span></td></ng-container>
+          <ng-container matColumnDef="actions"><th mat-header-cell *matHeaderCellDef class="w-[8%] px-2 py-2.5 text-center text-[10px] font-bold uppercase tracking-wider u-text-primary sm:px-3 sm:text-[11px]">Actions</th><td mat-cell *matCellDef="let log" class="px-2 py-2.5 text-center align-middle sm:px-3"><button type="button" (click)="s.deleteUsage(log.id)" class="rounded-lg p-1.5 text-red-600 transition-colors hover:bg-red-50 hover:text-red-700"><span class="material-symbols-outlined">delete</span></button></td></ng-container>
+          <tr mat-header-row *matHeaderRowDef="s.usageDisplayedColumns" class="u-table-brand-head-row"></tr>
+          <tr mat-row *matRowDef="let row; columns: s.usageDisplayedColumns; let rowIdx = index" class="group transition-colors u-hover-bg-primary-soft" [class.bg-white]="rowIdx % 2 === 0" [class.bg-slate-50/60]="rowIdx % 2 !== 0"></tr>
+          <tr class="mat-row" *matNoDataRow><td colspan="6" class="px-4 py-10 text-center text-sm text-gray-400">{{ s.usageLogs().length === 0 ? 'No usage records yet. Click "Record Usage" to get started.' : 'No usage records match your search.' }}</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<app-log-entry />

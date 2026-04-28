@@ -1,0 +1,39 @@
+<div class="max-w-full min-w-0 space-y-6">
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-[1.6rem] font-bold text-gray-900">Asset Management</h1>
+      <p class="mt-1 text-gray-600">Manage your cooperative's assets and lifecycle records</p>
+    </div>
+  </div>
+  <div class="rounded-xl border border-gray-200 bg-white shadow-sm">
+    <div class="border-b border-gray-200">
+      <div class="flex overflow-x-auto">
+        <a
+          routerLink="inventory"
+          routerLinkActive="u-text-primary border-b-2 u-border-primary"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="whitespace-nowrap px-6 py-4 text-sm font-medium text-gray-600 transition-colors"
+        >
+          Asset Inventory
+        </a>
+        <a
+          routerLink="usage-log"
+          routerLinkActive="u-text-primary border-b-2 u-border-primary"
+          class="whitespace-nowrap px-6 py-4 text-sm font-medium text-gray-600 transition-colors"
+        >
+          Usage Log
+        </a>
+        <a
+          routerLink="disposal-request"
+          routerLinkActive="u-text-primary border-b-2 u-border-primary"
+          class="whitespace-nowrap px-6 py-4 text-sm font-medium text-gray-600 transition-colors"
+        >
+          Disposal Request
+        </a>
+      </div>
+    </div>
+    <div class="p-6">
+      <router-outlet />
+    </div>
+  </div>
+</div>

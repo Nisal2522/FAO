@@ -75,3 +75,4 @@ This Angular app intentionally avoids React-era runtime libraries. Keep dependen
 - `ng-migration/src/**` has no `react`, `@mui`, `@radix-ui`, or `recharts` imports.
 - Build succeeds via `npm run build`.
 - Unit tests pass via `npm run test`.
+# FAO
